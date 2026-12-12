@@ -4,28 +4,29 @@
 
 Sistema de gestão tática, análise de performance e simulador de tráfego pago do ecossistema **learnTECH**, com foco na BU **ByteClass**. Esta versão 2.0 reescreve a suíte HTML original em **Java**: API em Spring Boot e interface em JSF/PrimeFaces, usando os mesmos dados, fórmulas, presets e regras.
 
-> **Estado em 16/11/2026:** O GitHub Pages publica só o portal estático (`index.html`), no modo legado (branch `main`, pasta `/`). A versão Java não está publicada: os endereços do Render abaixo são os esperados, se a publicação for feita. Portal: `npm ci`, `npm run css`, `npx playwright install chromium` e `npm test`, com Node 22.12 ou mais novo (porta 4173; outra porta com `PORTA_PORTAL=4791 npm test` no Bash ou `$env:PORTA_PORTAL=4791; npm test` no PowerShell). Critérios em [docs/MVP.md](docs/MVP.md).
+> **Estado em 16/11/2026 (conferido em 12/12/2026):** O GitHub Pages publica só o portal estático (`index.html`), no modo legado (branch `main`, pasta `/`). A versão Java não está publicada: os endereços do Render abaixo são os esperados, se a publicação for feita. Portal: `npm ci`, `npm run css`, `npx playwright install chromium` e `npm test`, com Node 22.12 ou mais novo (porta 4173; outra porta com `PORTA_PORTAL=4791 npm test` no Bash ou `$env:PORTA_PORTAL=4791; npm test` no PowerShell). Critérios em [docs/MVP.md](docs/MVP.md).
 
-## Estado e próximos passos (ciclo de 16/11/2026)
+## Estado e próximos passos (conferido em 12/12/2026)
 
-**Estado:** Estudo (N1), 10 de 10 critérios aplicáveis atendidos; **Finalizado: sim**. O critério 9 atende desde 16/11/2026: com os alertas do Dependabot ligados (#23), há 0 alertas abertos e o `npm audit --omit=dev` dá 0. A `main` exige PR e os jobs `build` e `portal` do CI verdes (ruleset `principal-protegida`). Detalhes em [`docs/MVP.md`](docs/MVP.md).
+**Estado:** Estudo (N1), 10 de 10 critérios aplicáveis atendidos; **Finalizado: sim**. Alertas do Dependabot abertos: 0 (`gh api`, 12/12/2026). A `main` exige PR e os jobs `build` e `portal` do CI verdes (ruleset `principal-protegida`). Detalhes em [`docs/MVP.md`](docs/MVP.md).
 
-**No ar:** o portal em https://douglasabnovato.github.io/dashboards/ respondeu 200 em 16/11/2026. A versão Java não está publicada; é estudo local até a decisão da #10.
+**No ar:** o portal em https://douglasabnovato.github.io/dashboards/ respondeu 200 em 12/12/2026 (`curl -s -o /dev/null -w "%{http_code}"`). Capturas na seção [Telas](#telas). A versão Java não está publicada; é estudo local até a decisão da #10.
 
-**O que foi feito neste ciclo** (PR feature → `developer/sprint-2026-11-19`; a `main` espera a revisão do responsável)
+**Último ciclo na `main`:** a sprint de 19/11/2026 entrou pelo PR #33 (`1bf03a4`, CI run 44525930132 verde). Foi com ela:
 - Analytics v1 com região `main` e títulos em ordem nos 3 dashboards; o axe passou a barrar também as violações moderadas (#16).
-- O teste do portal "em claro e escuro" repetia a mesma tela, porque o portal não tem tema escuro; agora roda em 1280 px e 375 px.
+- O teste do portal roda em 1280 px e 375 px (antes repetia a mesma tela "em claro e escuro").
 - `@axe-core/playwright` 4.14.0 e `@playwright/test` 1.65.1; porta do portal por `PORTA_PORTAL`.
-- Critério 9 corrigido para "Parcial" (Dependabot desligado); `docs/DEPLOY.md` com o estado real.
+- Teste do erro com "Tentar de novo" estável (#26) e `.github/dependabot.yml` com atualizações semanais (#24); as duas fechadas em 19/11/2026.
 
 **Ciclos anteriores:** números ilustrativos e ruleset da `main` (PR #22, 10/11/2026); axe e teclado no CI (PR #18, 07/11/2026); carregando e erro no visualizador (03/11/2026). Todos já estão na `main`.
 
-**Próximos passos**
-- #10 Decidir a publicação da versão Java no Render (responsável).
+**PRs do Dependabot:** os abertos (#34 actions de versão maior, #35 Spring Boot 3.5.16 e #41 grupo do portal) ficam com o responsável.
+
+**Próximos passos** (issues `proximo-passo` abertas)
+- #37 Este README com as capturas e o estado de 12/12/2026.
 - #11 Padronizar as fórmulas de ROAS, CPA e CAC.
 - #17 Tirar o Tailwind Play CDN dos dashboards antigos.
-- #26 Estabilizar o teste do erro com "Tentar de novo" (na sprint desde 18/11/2026).
-- #24 Receber atualizações semanais de dependências e actions (`.github/dependabot.yml` na sprint desde 18/11/2026).
+- Do responsável: #10 Decidir a publicação da versão Java no Render.
 - O Tailwind 4 no portal (#25) ficou fora: versão maior sem ganho para um critério do N1.
 
 **Onde está a documentação**
@@ -58,6 +59,11 @@ Sistema de gestão tática, análise de performance e simulador de tráfego pago
 | `web/` | Spring Boot 3.5, JoinFaces 5.5, PrimeFaces 15, Spring Security | Páginas Início, Analytics, Simulador, Guia e Kanban (com login) |
 
 ## Telas
+
+<img src="docs/imagens/inicio-1280.jpg" width="560" alt="Início do portal a 1280 px: barra com Home e Visualizador, quadro Visão Geral do Ecossistema com o aviso de números ilustrativos, cartões Analytics Baseline v1.0 e Analytics v2.0 com o botão Visualizar e o cartão do Tactical Kanban OS com Abrir Quadro">
+<img src="docs/imagens/visualizador-375.jpg" width="220" alt="Visualizador a 375 px com o Analytics Baseline v1.0 aberto: seletor Troca Rápida, título ByteClass Analytics, aviso de números ilustrativos, abas Histórico e Simulador de Cenários e filtro por fase">
+
+*Capturas do portal publicado em 12/12/2026.*
 
 - **Início**: cartões de acesso aos módulos (substitui o `index.html` com iframe).
 - **Analytics**: histórico Out/25 a Jul/26 com filtro por fase, KPIs (investimento, conversas, custo por conversa, CPC, CTR do relatório), gráfico de gasto × conversas, gráfico de CPC × custo por conversa, tabela mensal e diagnóstico.
