@@ -25,7 +25,7 @@ A versão Java (API e web) é estudo local até o responsável decidir a #10; os
 | 9 | Segurança e conformidade | Atende | `gh api "repos/douglasabnovato/dashboards/dependabot/alerts?state=open&per_page=100"`, 16/11/2026 11h59: 0 alertas abertos (alertas ligados pelo responsável nesse dia; o grafo de dependências lê também os `pom.xml`: 16 pacotes Maven no SBOM). `npm audit --omit=dev` depois do `npm ci`, 16/11/2026 12h22: 0 vulnerabilidades. Sem segredo no código: senhas e chaves só por variável (`.env.example` só com nomes). Portal estático, sem dado pessoal; os dados da migração `V2__dados_originais.sql` são métricas e tarefas, sem nome nem e-mail. Números dos dashboards marcados como ilustrativos (decisão D4), com teste | #23 |
 | 10 | Entrega confiável | Atende | `gh api repos/douglasabnovato/dashboards/rules/branches/main`, 16/11/2026: `deletion`, `non_fast_forward`, `pull_request` e `required_status_checks`; o ruleset `principal-protegida` exige os jobs `build` e `portal` | — |
 | 11 | Testes dos fluxos críticos | Atende | Run [43799414312](https://github.com/douglasabnovato/dashboards/actions/runs/43799414312) da `main`, 16/11/2026: job `build` com `mvn -B verify` (core, api e web, `Skipped: 0`) e job `portal` com `12 passed`, sem `skipped`; job `portal` no run [43809970018](https://github.com/douglasabnovato/dashboards/actions/runs/43809970018) do PR #27, 16/11/2026: `13 passed`, sem `skipped` | — |
-| 12 | Documentação honesta | Atende | README e `docs/DEPLOY.md` conferidos em 16/11/2026: dizem que só o portal está no ar (Pages no modo legado, `main` e pasta `/`) e que o CI já roda o `mvn -B verify`; uma tabela só, resumo batendo com ela | — |
+| 12 | Documentação honesta | Atende | README e `docs/DEPLOY.md` conferidos em 16/11/2026: dizem que só o portal está no ar (Pages no modo legado, `main` e pasta `/`) e que o CI já roda o `mvn -B verify`; uma tabela só, resumo batendo com ela. Em 12/12/2026: README com o estado depois do PR #33, 2 capturas do portal publicado (início a 1280 px e visualizador a 375 px, em `docs/imagens/`) e portal com HTTP 200 (#37) | — |
 
 ### Teclado nos dashboards (09/11/2026, Playwright local, Chromium)
 
@@ -53,6 +53,7 @@ Integração direta com Meta Ads e CRM, publicação da versão Java até o resp
 
 ## Histórico
 
+- 12/12/2026: critério 12 conferido de novo: README no estado depois do PR #33 (sprint de 19/11/2026 na `main`), com 2 capturas do portal e HTTP 200 (#37). Alertas abertos: 0. Resumo segue 10 de 10.
 - 16/11/2026, 12h22: critério 9 de "Parcial" para "Atende". Antes, a API de alertas do Dependabot respondia 403 (alertas desligados, engenharia#33). Com os alertas ligados, 0 abertos e audit de produção 0. Resumo de 9 para 10 de 10.
 
 ### Tabela de 10/11/2026 (ciclo da faixa de 90%), substituída em 16/11/2026
