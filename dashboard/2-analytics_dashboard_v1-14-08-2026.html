@@ -180,7 +180,7 @@
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t border-slate-800">
         <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
           <span class="text-slate-400 text-xs font-medium">Matrículas Projetadas / Mês</span>
-          <div id="sim-vendas" class="text-xl font-bold text-emerald-400 mt-1">4.8 Alunos</div>
+          <div id="sim-vendas" class="text-xl font-bold text-emerald-400 mt-1">4,8 Alunos</div>
         </div>
         <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
           <span class="text-slate-400 text-xs font-medium">Faturação Bruta Mensal</span>
@@ -271,6 +271,10 @@
       { mes: 'Jul/26', gasto: 534, cliques: 484, conversas: 52, cpc: 1.10, cpa: 10.27, fase: 3 }
     ];
 
+    /* Casas decimais com vírgula, como no texto de abertura da página e no portal */
+    const decimal = (valor, casas) =>
+      valor.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+
     let currentMode = 'real';
     let currentPhase = 'all';
     let chart1, chart2;
@@ -291,8 +295,8 @@
             <td class="p-3">R$ ${row.gasto.toLocaleString('pt-BR')}</td>
             <td class="p-3">${row.cliques.toLocaleString('pt-BR')}</td>
             <td class="p-3 text-emerald-400 font-bold">${row.conversas}</td>
-            <td class="p-3">R$ ${row.cpc.toFixed(2)}</td>
-            <td class="p-3 text-indigo-400 font-medium">R$ ${row.cpa.toFixed(2)}</td>
+            <td class="p-3">R$ ${decimal(row.cpc, 2)}</td>
+            <td class="p-3 text-indigo-400 font-medium">R$ ${decimal(row.cpa, 2)}</td>
           </tr>
         `;
       });
@@ -395,8 +399,8 @@
 
       document.getElementById('kpi-invest').innerText = `R$ ${totInvest.toLocaleString('pt-BR')}`;
       document.getElementById('kpi-leads').innerText = totLeads.toLocaleString('pt-BR');
-      document.getElementById('kpi-cpa').innerText = `R$ ${avgCpa.toFixed(2)}`;
-      document.getElementById('kpi-cpc').innerText = `R$ ${avgCpc.toFixed(2)}`;
+      document.getElementById('kpi-cpa').innerText = `R$ ${decimal(avgCpa, 2)}`;
+      document.getElementById('kpi-cpc').innerText = `R$ ${decimal(avgCpc, 2)}`;
 
       chart1.data.labels = filtered.map(d => d.mes);
       chart1.data.datasets[0].data = filtered.map(d => d.gasto);
@@ -418,8 +422,8 @@
       const ticket = parseFloat(document.getElementById('sim-ticket').value);
 
       document.getElementById('val-budget-daily').innerText = `R$ ${budgetDaily}/dia`;
-      document.getElementById('val-cpa').innerText = `R$ ${cpa.toFixed(2)}`;
-      document.getElementById('val-conv').innerText = `${(conv * 100).toFixed(1)}%`;
+      document.getElementById('val-cpa').innerText = `R$ ${decimal(cpa, 2)}`;
+      document.getElementById('val-conv').innerText = `${decimal(conv * 100, 1)}%`;
       document.getElementById('val-ticket').innerText = `R$ ${ticket.toLocaleString('pt-BR')}`;
 
       const investMensal = budgetDaily * 30;
@@ -431,13 +435,13 @@
 
       document.getElementById('kpi-invest').innerText = `R$ ${investMensal.toLocaleString('pt-BR')}`;
       document.getElementById('kpi-leads').innerText = Math.round(leadsMensais).toLocaleString('pt-BR');
-      document.getElementById('kpi-cpa').innerText = `R$ ${cpa.toFixed(2)}`;
+      document.getElementById('kpi-cpa').innerText = `R$ ${decimal(cpa, 2)}`;
       document.getElementById('kpi-cpc').innerText = `R$ 0,85*`;
 
-      document.getElementById('sim-vendas').innerText = `${vendasMensais.toFixed(1)} Alunos`;
+      document.getElementById('sim-vendas').innerText = `${decimal(vendasMensais, 1)} Alunos`;
       document.getElementById('sim-fat').innerText = `R$ ${Math.round(fatMensal).toLocaleString('pt-BR')}`;
       document.getElementById('sim-lucro').innerText = `R$ ${Math.round(lucroMensal).toLocaleString('pt-BR')}`;
-      document.getElementById('sim-roas').innerText = `${roas.toFixed(2)}x`;
+      document.getElementById('sim-roas').innerText = `${decimal(roas, 2)}x`;
 
       updateExpertNoteSim(budgetDaily, cpa, conv, roas);
     }
@@ -468,9 +472,9 @@
       if (budget <= 20) {
         note.innerHTML = `⚠️ <b>Alerta de Orçamento Reduzido (R$ ${budget}/dia):</b> Tal como observado na Fase 3 do histórico real, orçamentos na faixa dos R$ 20/dia encarecem o custo por conversa (+24%). É recomendável manter entre R$ 40 e R$ 50/dia para otimização no leilão da Meta.`;
       } else if (roas < 2) {
-        note.innerHTML = `⚠️ <b>Atenção à Margem (ROAS ${roas.toFixed(2)}x):</b> O retorno está próximo do ponto de equilíbrio. Aumentar a taxa de conversão do comercial no WhatsApp ou ajustar o Ticket Médio das formações vai alavancar a rentabilidade sem aumentar os custos com anúncios.`;
+        note.innerHTML = `⚠️ <b>Atenção à Margem (ROAS ${decimal(roas, 2)}x):</b> O retorno está próximo do ponto de equilíbrio. Aumentar a taxa de conversão do comercial no WhatsApp ou ajustar o Ticket Médio das formações vai alavancar a rentabilidade sem aumentar os custos com anúncios.`;
       } else {
-        note.innerHTML = `🚀 <b>Projeção Favorável (ROAS ${roas.toFixed(2)}x):</b> Por cada R$ 1,00 aplicado em Meta Ads, a ByteClass projeta gerar R$ ${roas.toFixed(2)} em novas matrículas. O segredo estratégico é produzir novas variações do vídeo campeão para sustentar o CPA na faixa dos R$ ${cpa.toFixed(2)}.`;
+        note.innerHTML = `🚀 <b>Projeção Favorável (ROAS ${decimal(roas, 2)}x):</b> Por cada R$ 1,00 aplicado em Meta Ads, a ByteClass projeta gerar R$ ${decimal(roas, 2)} em novas matrículas. O segredo estratégico é produzir novas variações do vídeo campeão para sustentar o CPA na faixa dos R$ ${decimal(cpa, 2)}.`;
       }
     }
   </script>
