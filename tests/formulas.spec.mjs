@@ -63,5 +63,27 @@ for (const [versao, endereco] of [['v1', V1], ['v2', V2]]) {
     expect(await comPonto(), 'no simulador').toEqual([]);
     await expect(page.locator('#val-conv')).toHaveText('5,0%');
   });
+
+  /* O texto de abertura vem escrito no HTML; sem este teste ele pode voltar a divergir da soma dos meses */
+  test(`${versao}: os cartões mostram ao abrir o mesmo valor que depois do clique`, async ({ page }) => {
+    await abrir(page, endereco);
+    const cartoes = () => page.locator('#kpi-invest, #kpi-leads, #kpi-cpa, #kpi-cpc').allInnerTexts();
+    const aoAbrir = await cartoes();
+    expect(aoAbrir[0]).toBe('R$ 9.336');
+    await page.evaluate(() => filterPhase('all'));
+    expect(await cartoes()).toEqual(aoAbrir);
+  });
 }
+
+test('v2: o guia mostra o investimento e o CPA que saem dos meses de cada fase', async ({ page }) => {
+  await abrir(page, V2);
+  const guia = await page.evaluate(() => document.body.textContent.replace(/\s+/g, ' '));
+  for (const fase of [1, 2, 3]) {
+    await page.evaluate((f) => filterPhase(f), fase);
+    const [investido, conversas, cpa] = await page.locator('#kpi-invest, #kpi-leads, #kpi-cpa').allInnerTexts();
+    expect(guia, `fase ${fase}`).toContain(`Investido: ${investido} | ${conversas} conversas`);
+    /* Na fase 2 o guia cita o CPA do melhor mês, não o médio */
+    if (fase !== 2) expect(guia, `fase ${fase}`).toContain(`CPA Médio: ${cpa}/lead`);
+  }
+});
 /* fim de formulas.spec.mjs */
