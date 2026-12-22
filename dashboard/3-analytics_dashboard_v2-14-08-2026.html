@@ -792,7 +792,9 @@
       const totInvest = filtered.reduce((acc, d) => acc + d.gasto, 0);
       const totLeads = filtered.reduce((acc, d) => acc + d.conversas, 0);
       const avgCpa = totLeads > 0 ? (totInvest / totLeads) : 0;
-      const avgCpc = filtered.reduce((acc, d) => acc + d.cpc, 0) / filtered.length;
+      /* CPC ponderado (gasto ÷ cliques), como o CPA e o módulo core: a média simples dos meses dava R$ 1,07 no total */
+      const totCliques = filtered.reduce((acc, d) => acc + d.cliques, 0);
+      const avgCpc = totCliques > 0 ? (totInvest / totCliques) : 0;
 
       document.getElementById('kpi-invest').innerText = `R$ ${totInvest.toLocaleString('pt-BR')}`;
       document.getElementById('kpi-leads').innerText = totLeads.toLocaleString('pt-BR');

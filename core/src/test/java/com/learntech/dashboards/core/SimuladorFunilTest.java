@@ -47,6 +47,18 @@ class SimuladorFunilTest {
         assertEquals(100, r.percentualTermometro());
     }
 
+    // mesmos números do teste v1 x v2 (tests/formulas.spec.mjs): 900 ÷ 9,50 = 94,74 leads, sem arredondar antes do ROAS
+    @Test
+    void formulasSemArredondarNoMeio() {
+        ResultadoSimulacao r = SimuladorFunil.simular(new ParametrosSimulacao(new BigDecimal("30"),
+                new BigDecimal("9.5"), new BigDecimal("5"), new BigDecimal("800")));
+        assertEquals(new BigDecimal("900"), r.investimentoMensal());
+        assertEquals(new BigDecimal("95"), r.conversasMes());
+        assertEquals(new BigDecimal("4.7"), r.matriculas());
+        assertEquals(new BigDecimal("3789"), r.faturamento());
+        assertEquals(new BigDecimal("4.21"), r.roas());
+    }
+
     // limites das faixas: 1,0 é margem; 2,5 é saudável; 4,5 é escala
     @Test
     void limitesDasFaixas() {

@@ -58,6 +58,23 @@ flowchart LR
 | `metrica_mensal` | id, ano_mes (único), rotulo, gasto, cliques, conversas, cpc, cpa, fase | CHECK ≥ 0; fase 1 a 3 |
 | `tarefa` | id, titulo, descricao, projeto, etapa, etapa_inicial, dia, ordem, versao | CHECK nos enums; índice em etapa; `versao` para concorrência |
 
+## Fórmulas das métricas
+
+As mesmas em todas as telas, desde 22/12/2026 (#11). Investimento = orçamento diário × 30.
+
+| Métrica | Fórmula | Módulo `core` (Java) | Analytics v1 | Analytics v2 |
+|---|---|---|---|---|
+| CPA (custo por conversa) | gasto ÷ conversas, somados no período | `CalculadoraMetricas.resumir` | igual | igual |
+| CPC (custo por clique) | gasto ÷ cliques, somados no período | `CalculadoraMetricas.resumir` | igual; antes, média simples dos meses | igual; antes, média simples dos meses |
+| Conversas do mês (simulador) | investimento ÷ CPA, sem arredondar no meio da conta | `SimuladorFunil.simular` | igual; antes, arredondava para baixo | igual |
+| Taxa de conversão | dado de entrada: matrículas = conversas × taxa | `SimuladorFunil.simular` | igual | igual |
+| ROAS | faturamento ÷ investimento; faturamento = matrículas × ticket | `SimuladorFunil.simular` | igual | igual |
+| CAC (custo por matrícula) | não aparece em nenhuma tela; seria investimento ÷ matrículas | não calcula | não mostra | não mostra |
+
+- **Simulador, CPC de topo:** as duas versões mostram `R$ 0,85*` fixo, porque o simulador não recebe cliques. Não é cálculo.
+- **Nota do especialista:** as duas versões avisam "Atenção à Margem" com ROAS abaixo de 2, e o `core`, abaixo de 2,5, junto com o termômetro. É limite de texto, e não fórmula.
+- **Testes:** `tests/formulas.spec.mjs` (v1 e v2) e `SimuladorFunilTest.formulasSemArredondarNoMeio` usam a mesma entrada: R$ 30 por dia, CPA R$ 9,50, conversão 5% e ticket R$ 800, com ROAS 4,21.
+
 ## ADRs
 
 | # | Decisão | Motivo | Alternativa descartada |

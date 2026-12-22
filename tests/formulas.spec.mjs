@@ -1,0 +1,46 @@
+import { expect, test } from '@playwright/test';
+
+/* As mesmas contas nas duas versões do analytics e no módulo core (#11).
+   Os números de entrada e o resultado são os do SimuladorFunilTest.formulasSemArredondarNoMeio. */
+const V1 = '/dashboard/2-analytics_dashboard_v1-14-08-2026.html';
+const V2 = '/dashboard/3-analytics_dashboard_v2-14-08-2026.html';
+const ENTRADA = { 'sim-budget-daily': '30', 'sim-cpa': '9.5', 'sim-conv': '5', 'sim-ticket': '800' };
+
+/* Sem rede externa: o Chart.js vira um objeto vazio, porque aqui importam as contas e não o gráfico */
+async function abrir(page, endereco) {
+  await page.route(
+    (url) => url.hostname !== '127.0.0.1',
+    (rota) =>
+      rota.fulfill({
+        contentType: 'application/javascript',
+        body: 'window.tailwind = {}; window.Chart = class { constructor(alvo, config) { this.data = config.data; } update() {} };',
+      }),
+  );
+  await page.goto(endereco);
+}
+
+for (const [versao, endereco] of [['v1', V1], ['v2', V2]]) {
+  test(`${versao}: o simulador dá o ROAS do módulo core`, async ({ page }) => {
+    await abrir(page, endereco);
+    await page.evaluate((entrada) => {
+      setMode('sim');
+      for (const [id, valor] of Object.entries(entrada)) document.getElementById(id).value = valor;
+      updateSim();
+    }, ENTRADA);
+    await expect(page.locator('#sim-roas')).toHaveText('4.21x');
+    await expect(page.locator('#sim-vendas')).toHaveText('4.7 Alunos');
+    await expect(page.locator('#sim-fat')).toHaveText(/3\.789$/);
+    await expect(page.locator('#kpi-leads')).toHaveText('95');
+  });
+
+  test(`${versao}: CPA e CPC do histórico são ponderados, em todas as fases e na fase 3`, async ({ page }) => {
+    await abrir(page, endereco);
+    await page.evaluate(() => filterPhase('all'));
+    await expect(page.locator('#kpi-cpa')).toHaveText('R$ 9.27');
+    await expect(page.locator('#kpi-cpc')).toHaveText('R$ 0.94');
+    await page.evaluate(() => filterPhase(3));
+    await expect(page.locator('#kpi-cpa')).toHaveText('R$ 9.65');
+    await expect(page.locator('#kpi-cpc')).toHaveText('R$ 1.19');
+  });
+}
+/* fim de formulas.spec.mjs */
