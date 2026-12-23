@@ -64,12 +64,28 @@ for (const [versao, endereco] of [['v1', V1], ['v2', V2]]) {
     await expect(page.locator('#val-conv')).toHaveText('5,0%');
   });
 
+  /* A nota muda de texto quando o ROAS fica abaixo de 2; 30 por dia, CPA 10, 1,5% e ticket 500 dão 0,75 */
+  test(`${versao}: com ROAS baixo, a nota de margem também usa vírgula decimal`, async ({ page }) => {
+    await abrir(page, endereco);
+    await page.evaluate(() => {
+      setMode('sim');
+      const baixo = { 'sim-budget-daily': '30', 'sim-cpa': '10', 'sim-conv': '1.5', 'sim-ticket': '500' };
+      for (const [id, valor] of Object.entries(baixo)) document.getElementById(id).value = valor;
+      updateSim();
+    });
+    await expect(page.locator('#sim-roas')).toHaveText('0,75x');
+    await expect(page.getByText('Atenção à Margem (ROAS 0,75x):')).toBeVisible();
+  });
+
   /* O texto de abertura vem escrito no HTML; sem este teste ele pode voltar a divergir da soma dos meses */
   test(`${versao}: os cartões mostram ao abrir o mesmo valor que depois do clique`, async ({ page }) => {
     await abrir(page, endereco);
     const cartoes = () => page.locator('#kpi-invest, #kpi-leads, #kpi-cpa, #kpi-cpc').allInnerTexts();
     const aoAbrir = await cartoes();
     expect(aoAbrir[0]).toBe('R$ 9.336');
+    /* A média escrita no cartão é a soma dividida pelos 10 meses da tabela */
+    const meses = await page.evaluate(() => rawData.length);
+    await expect(page.locator('#kpi-invest-sub')).toHaveText(`Média R$ ${Math.round(9336 / meses)}/mês`);
     await page.evaluate(() => filterPhase('all'));
     expect(await cartoes()).toEqual(aoAbrir);
   });
