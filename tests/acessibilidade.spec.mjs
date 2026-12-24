@@ -99,6 +99,33 @@ for (const { url, controles } of DASHBOARDS) {
   });
 }
 
+/* No celular, a tabela que não cabe rola por dentro, e tem de rolar também pelo teclado (WCAG 2.1.1) */
+for (const { url } of DASHBOARDS) {
+  test(`${url}: no celular (375 px), sem violação do axe, e cada tabela que rola tem nome, foco visível e rola com a seta`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(url);
+    await page.waitForLoadState('networkidle');
+    const abas = url.includes('3-analytics') ? ['#tab-btn-dash', '#tab-btn-guide'] : [null];
+    for (const aba of abas) {
+      if (aba) await page.locator(aba).click();
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+
+      for (const tabela of await page.locator('.overflow-x-auto:has(table):visible').all()) {
+        expect(await tabela.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+        await page.keyboard.press('Shift');
+        await tabela.focus();
+        await expect(tabela).toBeFocused();
+        await expect(tabela).toHaveRole('region');
+        await expect(tabela).toHaveAccessibleName(/Tabela|Matriz/);
+        await expect(tabela).toHaveCSS('outline-style', 'solid');
+        await page.keyboard.press('ArrowRight');
+        await expect.poll(() => tabela.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+      }
+    }
+  });
+}
+
 test('no visualizador, Tab entra no dashboard e Shift+Tab volta à barra do portal', async ({ page }) => {
   await page.goto('/');
   await page.locator('button[onclick*="2-analytics_dashboard_v1"]').click();
