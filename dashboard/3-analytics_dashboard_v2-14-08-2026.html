@@ -432,10 +432,10 @@
       </section>
 
       <!-- TABELA DADOS HISTÓRICOS FIEIS AO PDF AUDITADO -->
-      <section class="card-glass p-6 rounded-2xl overflow-x-auto">
+      <section class="card-glass p-6 rounded-2xl overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400" tabindex="0" aria-labelledby="titulo-tabela">
         <div class="flex justify-between items-center mb-4 min-w-[600px]">
           <div>
-            <h3 class="text-base font-bold text-white">Tabela Consolidada (Dados Auditados do Relatório)</h3>
+            <h3 id="titulo-tabela" class="text-base font-bold text-white">Tabela Consolidada (Dados Auditados do Relatório)</h3>
             <p class="text-xs text-slate-400">Histórico de Outubro/2025 a Julho/2026 (Conta: Byte Class 01)</p>
           </div>
           <span class="text-xs text-slate-400 bg-slate-800 px-3 py-1 rounded-full border border-slate-700">Fonte: Windsor.ai / Meta Ads</span>
@@ -477,7 +477,7 @@
     <!-- ================================================================= -->
     <!-- ABA 2: GUIA COMPLETO & MANUAL DE LEITURA                          -->
     <!-- ================================================================= -->
-    <section id="tab-content-guide" class="tab-content space-y-6">
+    <main id="tab-content-guide" class="tab-content space-y-6">
 
       <!-- INTRODUÇÃO DO GUIA -->
       <div class="card-glass p-6 rounded-2xl border-indigo-500/30 bg-indigo-950/20">
@@ -595,10 +595,10 @@
       <div class="card-glass p-6 rounded-2xl space-y-4">
         <h3 class="text-lg font-bold text-white flex items-center gap-2">
           <span>🚦</span>
-          <span>Matriz de Decisão Estratégica baseada no ROAS</span>
+          <span id="titulo-matriz">Matriz de Decisão Estratégica baseada no ROAS</span>
         </h3>
 
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400" tabindex="0" role="region" aria-labelledby="titulo-matriz">
           <table class="w-full text-left text-xs text-slate-300">
             <thead class="bg-slate-900 text-slate-400 uppercase font-semibold">
               <tr>
@@ -638,7 +638,7 @@
         </div>
       </div>
 
-    </section>
+    </main>
 
   </div>
 
