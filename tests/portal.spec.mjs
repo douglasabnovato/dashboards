@@ -10,6 +10,16 @@ test('o portal não depende de CDN para pintar', async ({ page }) => {
   expect(externos).toEqual([]);
 });
 
+test('ícone e cartão de compartilhamento existem no endereço declarado', async ({ page, request }) => {
+  await page.goto('/');
+  for (const href of await page.locator('link[rel*="icon"]').evaluateAll((els) => els.map((e) => e.href))) {
+    expect((await request.get(href)).status(), href).toBe(200);
+  }
+  const imagem = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(imagem).toMatch(/^https:\/\/douglasabnovato\.github\.io\/dashboards\//);
+  expect((await request.get(imagem.replace('https://douglasabnovato.github.io/dashboards', ''))).status()).toBe(200);
+});
+
 test('abrir um dashboard mostra o visualizador e voltar retorna ao início', async ({ page }) => {
   await page.goto('/');
   await page.locator('button[onclick^="loadInViewer"]').first().click();
