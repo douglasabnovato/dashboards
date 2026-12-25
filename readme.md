@@ -94,14 +94,14 @@ Pré-requisitos: **JDK 21** e **Maven 3.9** (ou o IntelliJ, que traz o Maven emb
 ```bash
 mvn verify                                   # compila e roda todos os testes
 
-# terminal 1 — API em http://localhost:8081 (H2 em ./data, criado na primeira execução)
+# terminal 1, na raiz do projeto — API em http://localhost:8081 (H2 em ./data, criado na primeira execução)
 DASHBOARDS_API_KEY=troque-esta-chave mvn -pl api -am spring-boot:run
 
-# terminal 2 — Web em http://localhost:8080
+# terminal 2, na raiz do projeto — Web em http://localhost:8080
 DASHBOARDS_API_KEY=troque-esta-chave KANBAN_SENHA=sua-senha mvn -pl web -am spring-boot:run
 ```
 
-No Windows (PowerShell), defina as variáveis antes: `$env:DASHBOARDS_API_KEY="troque-esta-chave"`.
+No Git Bash, os comandos acima funcionam como estão. No PowerShell, defina as variáveis antes: `$env:DASHBOARDS_API_KEY="troque-esta-chave"`.
 
 O login do Kanban usa `KANBAN_USUARIO` (padrão `admin`) e `KANBAN_SENHA`. Sem `KANBAN_SENHA`, o Kanban fica bloqueado. Sem `DASHBOARDS_API_KEY` na API, as rotas do Kanban respondem 401.
 
@@ -110,6 +110,16 @@ O login do Kanban usa `KANBAN_USUARIO` (padrão `admin`) e `KANBAN_SENHA`. Sem `
 - `core`: KPIs contra o relatório (1.007 conversas, CPA R$ 9,27, CPC R$ 0,94), totais de cada fase, fórmulas e presets do simulador, limites das faixas de ROAS, WIP Limit e filtros.
 - `api`: integração com H2 + Flyway (dados originais, filtros, 400/401/404/409).
 - `web`: formatação pt-BR, JSON dos gráficos, beans com API simulada, cliente HTTP contra servidor real (PATCH e 409) e fumaça das páginas.
+
+Portal estático (`index.html`), no navegador, com Node 22.12 ou mais novo:
+
+```bash
+npm ci
+npm run links                      # confere os links do portal
+npx playwright install chromium    # uma vez
+npm test                           # Playwright com axe; sobe o portal sozinho na porta 4173 (outra com PORTA_PORTAL=4300 npm test)
+npx http-server . -p 4173 -a 127.0.0.1   # só para abrir o portal: http://127.0.0.1:4173
+```
 
 ## Publicar (gratuito)
 
