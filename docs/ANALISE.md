@@ -1,5 +1,7 @@
 # Análise — learnTECH OS / Growth Hub
 
+> **Registro histórico, de 28/09/2026.** Descreve o projeto naquela data; o que mudou depois não está aqui. O estado de hoje está em [MVP.md](MVP.md).
+
 Ciclo: lote 2 · pedido: refazer em **stack Java** (frontend e backend) usando os dados originais · decisão sua: Spring Boot API + JSF/PrimeFaces · grupo da rubrica: fullstack.
 
 ## O que era o original
