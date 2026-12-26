@@ -5,10 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
   <title>ByteClass Analytics — Dashboard v2.0 Integrado</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Chart.js CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Chart.js com versão fixa: o navegador recusa o arquivo se ele mudar -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js" integrity="sha256-NytI59TYiSW2IJFQ5giWZPb6hmW93yZdmZZJjE2fHy8=" crossorigin="anonymous"></script>
   <!-- Font Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,6 +76,8 @@
       opacity: 1;
     }
   </style>
+  <!-- Gerado por npm run css. Fica depois do <style>: as classes do Tailwind valem sobre ele -->
+  <link rel="stylesheet" href="../assets/dashboards.css">
 </head>
 <body class="p-3 md:p-6 lg:p-8 min-h-screen">
 

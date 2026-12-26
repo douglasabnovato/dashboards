@@ -9,7 +9,7 @@ const DASHBOARDS = [
   { url: 'kanban/1-weekly_dashboard-31-07-2026.html', controles: ['Coluna Backlog Geral', 'Coluna Concluído'] },
 ];
 
-/* Os dashboards usam o Tailwind e o Chart.js por CDN (#17): estes testes precisam de rede */
+/* O CSS dos dashboards é local (#17). O Chart.js, a fonte Inter e o Font Awesome ainda vêm de fora: estes testes precisam de rede */
 
 /* Percorre a página com Tab e devolve, para cada parada, id ou nome, se tem nome acessível e se o foco aparece */
 async function percorrerComTab(page, limite = 80) {

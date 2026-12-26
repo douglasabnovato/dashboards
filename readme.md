@@ -89,6 +89,7 @@ Portal estático (`index.html`), no navegador, com Node 22.12 ou mais novo:
 ```bash
 npm ci
 npm run links                      # confere os links do portal
+npm run css                        # gera o CSS do portal e dos 3 dashboards; rode ao mudar uma classe do Tailwind
 npx playwright install chromium    # uma vez
 npm test                           # Playwright com axe; sobe o portal sozinho na porta 4173 (outra com PORTA_PORTAL=4300 npm test)
 npx http-server . -p 4173 -a 127.0.0.1   # só para abrir o portal: http://127.0.0.1:4173

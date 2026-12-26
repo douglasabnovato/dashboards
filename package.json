@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "css": "tailwindcss -i assets/portal.entrada.css -o assets/portal.css --content index.html --minify",
+    "css": "npm run css:portal && npm run css:dashboards",
+    "css:portal": "tailwindcss -i assets/portal.entrada.css -o assets/portal.css --content index.html --minify",
+    "css:dashboards": "tailwindcss -i assets/portal.entrada.css -o assets/dashboards.css --content \"dashboard/*.html,kanban/*.html\" --minify",
     "links": "node scripts/verificar-links.mjs",
     "test": "playwright test"
   },

@@ -6,16 +6,18 @@ const V1 = '/dashboard/2-analytics_dashboard_v1-14-08-2026.html';
 const V2 = '/dashboard/3-analytics_dashboard_v2-14-08-2026.html';
 const ENTRADA = { 'sim-budget-daily': '30', 'sim-cpa': '9.5', 'sim-conv': '5', 'sim-ticket': '800' };
 
-/* Sem rede externa: o Chart.js vira um objeto vazio, porque aqui importam as contas e não o gráfico */
+/* Sem rede externa: o Chart.js vira um objeto vazio, porque aqui importam as contas e não o gráfico.
+   Ele entra direto na página: o integrity do script recusa, de propósito, um arquivo trocado (#17) */
 async function abrir(page, endereco) {
-  await page.route(
-    (url) => url.hostname !== '127.0.0.1',
-    (rota) =>
-      rota.fulfill({
-        contentType: 'application/javascript',
-        body: 'window.tailwind = {}; window.Chart = class { constructor(alvo, config) { this.data = config.data; } update() {} };',
-      }),
-  );
+  await page.addInitScript(() => {
+    window.Chart = class {
+      constructor(alvo, config) {
+        this.data = config.data;
+      }
+      update() {}
+    };
+  });
+  await page.route((url) => url.hostname !== '127.0.0.1', (rota) => rota.abort());
   await page.goto(endereco);
 }
 

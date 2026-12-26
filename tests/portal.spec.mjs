@@ -47,7 +47,7 @@ test('em 375 px não há rolagem horizontal', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
 
-/* Os dashboards pedem Tailwind e Chart.js por CDN (#17). Neste teste o que importa é o
+/* Os dashboards pedem o Chart.js, a fonte Inter e o Font Awesome a sites de fora. Neste teste o que importa é o
    portal: a rede externa responde vazio na hora, e o "carregando" some sem depender dela (#26). */
 async function cortarRedeExterna(page) {
   await page.route(
