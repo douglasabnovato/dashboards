@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
   <title>ByteClass Analytics — Dashboard v1.0</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Chart.js CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Chart.js com versão fixa: o navegador recusa o arquivo se ele mudar -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js" integrity="sha256-NytI59TYiSW2IJFQ5giWZPb6hmW93yZdmZZJjE2fHy8=" crossorigin="anonymous"></script>
   <style>
     body { 
       background-color: #0b0f17; 
@@ -39,6 +38,8 @@
       box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
     }
   </style>
+  <!-- Gerado por npm run css. Fica depois do <style>: as classes do Tailwind valem sobre ele -->
+  <link rel="stylesheet" href="../assets/dashboards.css">
 </head>
 <body class="p-4 md:p-8 min-h-screen">
 
@@ -50,20 +51,20 @@
         <div class="flex items-center gap-3 flex-wrap">
           <h1 class="text-2xl font-bold text-white tracking-tight">ByteClass Analytics</h1>
           <span class="bg-indigo-500/20 text-indigo-300 text-xs px-2.5 py-1 rounded-full font-semibold border border-indigo-500/30">
-            v1.0 — Dados Auditados
+            v1.0 — Números Ilustrativos
           </span>
           <span class="bg-slate-800 text-slate-300 text-xs px-2.5 py-1 rounded-full font-medium border border-slate-700">
             BU: Education (ByteClass)
           </span>
         </div>
-        <p class="text-slate-400 text-sm mt-1">Análise de Desempenho de Tráfego Pago & Simulador Estratégico (Conta: Byte Class 01)</p>
+        <p class="text-slate-400 text-sm mt-1">Análise de Desempenho de Tráfego Pago & Simulador Estratégico (Conta de exemplo: Byte Class 01)</p>
         <p class="text-amber-300 text-xs mt-1" data-aviso="ilustrativo">Números ilustrativos, de estudo: não foram confirmados.</p>
       </div>
 
       <!-- BOTÕES DE MODO -->
       <div class="flex bg-slate-900/90 p-1.5 rounded-xl border border-slate-800 self-stretch md:self-auto">
         <button id="btn-mode-real" onclick="setMode('real')" class="flex-1 md:flex-none px-5 py-2 rounded-lg font-medium text-sm transition-all bg-indigo-600 text-white shadow-lg">
-          📊 Histórico Real (PDF)
+          📊 Histórico de Exemplo
         </button>
         <button id="btn-mode-sim" onclick="setMode('sim')" class="flex-1 md:flex-none px-5 py-2 rounded-lg font-medium text-sm transition-all text-slate-400 hover:text-white">
           🧪 Simulador de Cenários
@@ -96,8 +97,8 @@
     <section class="grid grid-cols-2 md:grid-cols-5 gap-4">
       <div class="card-glass p-5 rounded-2xl">
         <span class="text-slate-400 text-xs font-semibold uppercase tracking-wider">Investimento Total</span>
-        <div id="kpi-invest" class="text-2xl font-extrabold text-white mt-1">R$ 9.335</div>
-        <span id="kpi-invest-sub" class="text-slate-400 text-xs mt-1 block">Média R$ 933/mês</span>
+        <div id="kpi-invest" class="text-2xl font-extrabold text-white mt-1">R$ 9.336</div>
+        <span id="kpi-invest-sub" class="text-slate-400 text-xs mt-1 block">Média R$ 934/mês</span>
       </div>
 
       <div class="card-glass p-5 rounded-2xl">
@@ -180,7 +181,7 @@
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t border-slate-800">
         <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
           <span class="text-slate-400 text-xs font-medium">Matrículas Projetadas / Mês</span>
-          <div id="sim-vendas" class="text-xl font-bold text-emerald-400 mt-1">4.8 Alunos</div>
+          <div id="sim-vendas" class="text-xl font-bold text-emerald-400 mt-1">4,8 Alunos</div>
         </div>
         <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
           <span class="text-slate-400 text-xs font-medium">Faturação Bruta Mensal</span>
@@ -215,10 +216,10 @@
     </section>
 
     <!-- TABELA DADOS HISTÓRICOS FIEIS AO PDF -->
-    <section class="card-glass p-6 rounded-2xl overflow-x-auto">
+    <section class="card-glass p-6 rounded-2xl overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400" tabindex="0" aria-labelledby="titulo-tabela">
       <div class="flex justify-between items-center mb-4">
-        <h2 class="text-base font-bold text-white">Tabela Consolidada (Dados Históricos Originais)</h2>
-        <span class="text-xs text-slate-400">Fonte: Windsor.ai / Meta Ads</span>
+        <h2 id="titulo-tabela" class="text-base font-bold text-white">Tabela Consolidada (Dados Históricos Originais)</h2>
+        <span class="text-xs text-slate-400">Fonte: exemplo, no formato do Windsor.ai / Meta Ads</span>
       </div>
       <table class="w-full text-left text-sm text-slate-300">
         <thead class="bg-slate-900/90 text-slate-400 uppercase text-xs">
@@ -271,6 +272,10 @@
       { mes: 'Jul/26', gasto: 534, cliques: 484, conversas: 52, cpc: 1.10, cpa: 10.27, fase: 3 }
     ];
 
+    /* Casas decimais com vírgula, como no texto de abertura da página e no portal */
+    const decimal = (valor, casas) =>
+      valor.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+
     let currentMode = 'real';
     let currentPhase = 'all';
     let chart1, chart2;
@@ -291,8 +296,8 @@
             <td class="p-3">R$ ${row.gasto.toLocaleString('pt-BR')}</td>
             <td class="p-3">${row.cliques.toLocaleString('pt-BR')}</td>
             <td class="p-3 text-emerald-400 font-bold">${row.conversas}</td>
-            <td class="p-3">R$ ${row.cpc.toFixed(2)}</td>
-            <td class="p-3 text-indigo-400 font-medium">R$ ${row.cpa.toFixed(2)}</td>
+            <td class="p-3">R$ ${decimal(row.cpc, 2)}</td>
+            <td class="p-3 text-indigo-400 font-medium">R$ ${decimal(row.cpa, 2)}</td>
           </tr>
         `;
       });
@@ -389,12 +394,14 @@
       const totInvest = filtered.reduce((acc, d) => acc + d.gasto, 0);
       const totLeads = filtered.reduce((acc, d) => acc + d.conversas, 0);
       const avgCpa = totLeads > 0 ? (totInvest / totLeads) : 0;
-      const avgCpc = filtered.reduce((acc, d) => acc + d.cpc, 0) / filtered.length;
+      /* CPC ponderado (gasto ÷ cliques), como o CPA e o módulo core: a média simples dos meses dava R$ 1,07 no total */
+      const totCliques = filtered.reduce((acc, d) => acc + d.cliques, 0);
+      const avgCpc = totCliques > 0 ? (totInvest / totCliques) : 0;
 
       document.getElementById('kpi-invest').innerText = `R$ ${totInvest.toLocaleString('pt-BR')}`;
       document.getElementById('kpi-leads').innerText = totLeads.toLocaleString('pt-BR');
-      document.getElementById('kpi-cpa').innerText = `R$ ${avgCpa.toFixed(2)}`;
-      document.getElementById('kpi-cpc').innerText = `R$ ${avgCpc.toFixed(2)}`;
+      document.getElementById('kpi-cpa').innerText = `R$ ${decimal(avgCpa, 2)}`;
+      document.getElementById('kpi-cpc').innerText = `R$ ${decimal(avgCpc, 2)}`;
 
       chart1.data.labels = filtered.map(d => d.mes);
       chart1.data.datasets[0].data = filtered.map(d => d.gasto);
@@ -416,26 +423,26 @@
       const ticket = parseFloat(document.getElementById('sim-ticket').value);
 
       document.getElementById('val-budget-daily').innerText = `R$ ${budgetDaily}/dia`;
-      document.getElementById('val-cpa').innerText = `R$ ${cpa.toFixed(2)}`;
-      document.getElementById('val-conv').innerText = `${(conv * 100).toFixed(1)}%`;
+      document.getElementById('val-cpa').innerText = `R$ ${decimal(cpa, 2)}`;
+      document.getElementById('val-conv').innerText = `${decimal(conv * 100, 1)}%`;
       document.getElementById('val-ticket').innerText = `R$ ${ticket.toLocaleString('pt-BR')}`;
 
       const investMensal = budgetDaily * 30;
-      const leadsMensais = Math.floor(investMensal / cpa);
+      const leadsMensais = (investMensal / cpa); /* sem arredondar antes do ROAS, como na v2 e no módulo core */
       const vendasMensais = (leadsMensais * conv);
       const fatMensal = vendasMensais * ticket;
       const lucroMensal = fatMensal - investMensal;
       const roas = investMensal > 0 ? (fatMensal / investMensal) : 0;
 
       document.getElementById('kpi-invest').innerText = `R$ ${investMensal.toLocaleString('pt-BR')}`;
-      document.getElementById('kpi-leads').innerText = leadsMensais;
-      document.getElementById('kpi-cpa').innerText = `R$ ${cpa.toFixed(2)}`;
+      document.getElementById('kpi-leads').innerText = Math.round(leadsMensais).toLocaleString('pt-BR');
+      document.getElementById('kpi-cpa').innerText = `R$ ${decimal(cpa, 2)}`;
       document.getElementById('kpi-cpc').innerText = `R$ 0,85*`;
 
-      document.getElementById('sim-vendas').innerText = `${vendasMensais.toFixed(1)} Alunos`;
+      document.getElementById('sim-vendas').innerText = `${decimal(vendasMensais, 1)} Alunos`;
       document.getElementById('sim-fat').innerText = `R$ ${Math.round(fatMensal).toLocaleString('pt-BR')}`;
       document.getElementById('sim-lucro').innerText = `R$ ${Math.round(lucroMensal).toLocaleString('pt-BR')}`;
-      document.getElementById('sim-roas').innerText = `${roas.toFixed(2)}x`;
+      document.getElementById('sim-roas').innerText = `${decimal(roas, 2)}x`;
 
       updateExpertNoteSim(budgetDaily, cpa, conv, roas);
     }
@@ -464,11 +471,11 @@
     function updateExpertNoteSim(budget, cpa, conv, roas) {
       const note = document.getElementById('expert-note');
       if (budget <= 20) {
-        note.innerHTML = `⚠️ <b>Alerta de Orçamento Reduzido (R$ ${budget}/dia):</b> Tal como observado na Fase 3 do histórico real, orçamentos na faixa dos R$ 20/dia encarecem o custo por conversa (+24%). É recomendável manter entre R$ 40 e R$ 50/dia para otimização no leilão da Meta.`;
+        note.innerHTML = `⚠️ <b>Alerta de Orçamento Reduzido (R$ ${budget}/dia):</b> Tal como observado na Fase 3 do histórico de exemplo, orçamentos na faixa dos R$ 20/dia encarecem o custo por conversa (+24%). É recomendável manter entre R$ 40 e R$ 50/dia para otimização no leilão da Meta.`;
       } else if (roas < 2) {
-        note.innerHTML = `⚠️ <b>Atenção à Margem (ROAS ${roas.toFixed(2)}x):</b> O retorno está próximo do ponto de equilíbrio. Aumentar a taxa de conversão do comercial no WhatsApp ou ajustar o Ticket Médio das formações vai alavancar a rentabilidade sem aumentar os custos com anúncios.`;
+        note.innerHTML = `⚠️ <b>Atenção à Margem (ROAS ${decimal(roas, 2)}x):</b> O retorno está próximo do ponto de equilíbrio. Aumentar a taxa de conversão do comercial no WhatsApp ou ajustar o Ticket Médio das formações vai alavancar a rentabilidade sem aumentar os custos com anúncios.`;
       } else {
-        note.innerHTML = `🚀 <b>Projeção Favorável (ROAS ${roas.toFixed(2)}x):</b> Por cada R$ 1,00 aplicado em Meta Ads, a ByteClass projeta gerar R$ ${roas.toFixed(2)} em novas matrículas. O segredo estratégico é produzir novas variações do vídeo campeão para sustentar o CPA na faixa dos R$ ${cpa.toFixed(2)}.`;
+        note.innerHTML = `🚀 <b>Projeção Favorável (ROAS ${decimal(roas, 2)}x):</b> Por cada R$ 1,00 aplicado em Meta Ads, a ByteClass projeta gerar R$ ${decimal(roas, 2)} em novas matrículas. O segredo estratégico é produzir novas variações do vídeo campeão para sustentar o CPA na faixa dos R$ ${decimal(cpa, 2)}.`;
       }
     }
   </script>

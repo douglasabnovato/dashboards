@@ -9,7 +9,7 @@ const DASHBOARDS = [
   { url: 'kanban/1-weekly_dashboard-31-07-2026.html', controles: ['Coluna Backlog Geral', 'Coluna Concluído'] },
 ];
 
-/* Os dashboards usam o Tailwind e o Chart.js por CDN (#17): estes testes precisam de rede */
+/* O CSS dos dashboards é local (#17). O Chart.js, a fonte Inter e o Font Awesome ainda vêm de fora: estes testes precisam de rede */
 
 /* Percorre a página com Tab e devolve, para cada parada, id ou nome, se tem nome acessível e se o foco aparece */
 async function percorrerComTab(page, limite = 80) {
@@ -86,6 +86,8 @@ for (const { url, controles } of DASHBOARDS) {
       await page.getByRole('button', { name: /A - MedTrem/ }).click();
       await expect(page.getByRole('button', { name: /A - MedTrem/ })).toHaveAttribute('aria-pressed', 'true');
       await expect(page.getByRole('button', { name: 'All Projects' })).toHaveAttribute('aria-pressed', 'false');
+      /* A cor do filtro muda em 0,15 s: o axe só mede depois que as transições terminam, senão lê uma cor do meio do caminho */
+      await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a instanceof CSSTransition).map((a) => a.finished.catch(() => {}))));
       const violacoesFiltro = (await new AxeBuilder({ page }).analyze()).violations;
       expect(violacoesFiltro.map((v) => v.id)).toEqual([]);
       await page.getByRole('button', { name: 'All Projects' }).click();
@@ -96,6 +98,51 @@ for (const { url, controles } of DASHBOARDS) {
     for (const controle of controles) expect(chaves).toContain(controle);
     expect(paradas.filter((p) => !p.foco).map((p) => p.chave)).toEqual([]);
     expect(paradas.filter((p) => !p.nome).map((p) => p.chave)).toEqual([]);
+  });
+}
+
+/* No celular, a tabela que não cabe rola por dentro, e tem de rolar também pelo teclado (WCAG 2.1.1) */
+for (const { url } of DASHBOARDS) {
+  test(`${url}: no celular (375 px), sem violação do axe, e cada tabela que rola tem nome, foco visível e rola com a seta`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(url);
+    await page.waitForLoadState('networkidle');
+    const abas = url.includes('3-analytics') ? ['#tab-btn-dash', '#tab-btn-guide'] : [null];
+    for (const aba of abas) {
+      if (aba) await page.locator(aba).click();
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+
+      for (const tabela of await page.locator('.overflow-x-auto:has(table):visible').all()) {
+        expect(await tabela.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+        await page.keyboard.press('Shift');
+        await tabela.focus();
+        await expect(tabela).toBeFocused();
+        await expect(tabela).toHaveRole('region');
+        await expect(tabela).toHaveAccessibleName(/Tabela|Matriz/);
+        await expect(tabela).toHaveCSS('outline-style', 'solid');
+        await page.keyboard.press('ArrowRight');
+        await expect.poll(() => tabela.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+      }
+    }
+  });
+}
+
+for (const width of [320, 375]) {
+  test(`analytics v2 em ${width} px: a página não rola para o lado e cada balão de ajuda abre dentro da tela`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto(DASHBOARDS[1].url);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const ajudas = page.locator('.has-tooltip:visible');
+    await expect(ajudas).toHaveCount(9);
+    for (const ajuda of await ajudas.all()) {
+      await ajuda.hover();
+      const balao = ajuda.locator('.tooltip-text');
+      await expect(balao).toBeVisible();
+      const { x, width: largura } = await balao.boundingBox();
+      expect(x).toBeGreaterThanOrEqual(0);
+      expect(x + largura).toBeLessThanOrEqual(width);
+    }
   });
 }
 

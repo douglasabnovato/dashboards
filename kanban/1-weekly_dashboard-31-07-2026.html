@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
     <title>learnTECH OS - Tactical Kanban Dashboard</title>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .custom-scroll::-webkit-scrollbar {
@@ -93,11 +93,49 @@
             }
         }
 
+        /* A classe flex do Tailwind venceria o atributo hidden */
+        #sem-resultado[hidden] {
+            display: none;
+        }
+
+        /* Sem aviso, a caixa vazia não abre um vão entre os filtros e o quadro */
+        [role="status"]:has(> [hidden]) {
+            margin-top: -16px;
+        }
+
         .day-badge {
-            font-size: 8px;
+            font-size: 12px;
             letter-spacing: 0.05em;
         }
+
+        /* No celular, os filtros descem em vez de sair da tela, e o quadro guarda altura para os cartões */
+        @media (max-width: 639px) {
+            #filter-container.flex,
+            #day-filter-container.flex {
+                flex-wrap: wrap;
+                overflow: visible;
+            }
+
+            #kanban-board {
+                min-height: 420px;
+            }
+        }
+
+        /* O filtro escolhido tem fundo claro: o destaque segue o mesmo estado que o leitor de tela anuncia */
+        button.filter-btn[aria-pressed="true"],
+        button.day-filter-btn[aria-pressed="true"] {
+            background-color: #e2e8f0;
+            border-color: #e2e8f0;
+            color: #0f172a;
+        }
+
+        /* O que recebe o foco para abaixo do cabeçalho, que cresce no celular; 166px vale até o script medir */
+        main :is(a, button, input, select, [tabindex]) {
+            scroll-margin-top: calc(var(--altura-cabecalho, 166px) + 12px);
+        }
     </style>
+    <!-- Gerado por npm run css. Fica depois do <style>: as classes do Tailwind valem sobre ele -->
+    <link rel="stylesheet" href="../assets/dashboards.css">
 </head>
 
 <body
@@ -111,14 +149,14 @@
                 </div>
                 <div>
                     <h1 class="text-lg font-bold tracking-tight text-white leading-tight">learnTECH OS</h1>
-                    <p class="text-[10px] text-slate-400 uppercase tracking-widest">Tactical Portfolio Manager</p>
-                    <p class="text-[10px] text-slate-400 uppercase tracking-widest">27-07-2026 à 31-07-2026</p>
+                    <p class="text-xs text-slate-400 uppercase tracking-widest">Tactical Portfolio Manager</p>
+                    <p class="text-xs text-slate-400 uppercase tracking-widest">27-07-2026 à 31-07-2026</p>
                 </div>
             </div>
 
             <div class="flex gap-4 items-center">
                 <div class="flex flex-col items-end">
-                    <span class="text-[10px] text-slate-400 uppercase">WIP Limit Global</span>
+                    <span class="text-xs text-slate-400 uppercase">WIP Limit Global</span>
                     <div class="flex items-center gap-2">
                         <span id="wip-counter" class="text-sm font-bold text-emerald-400">0</span>
                         <span class="text-xs text-slate-400">/ 1 Ativa</span>
@@ -139,7 +177,7 @@
         <div class="flex flex-col sm:flex-row gap-4 items-center justify-between shrink-0">
             <div class="flex gap-2 overflow-x-auto custom-scroll w-full pb-1" id="filter-container">
                 <button onclick="setFilter('all')"
-                    class="filter-btn active px-3 py-1.5 rounded-full border border-slate-700 bg-slate-800 text-xs font-semibold text-white transition-colors whitespace-nowrap"
+                    class="filter-btn px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900 text-xs text-slate-300 hover:bg-slate-800 transition-colors whitespace-nowrap"
                     data-target="all">All Projects</button>
                 <button onclick="setFilter('medtrem')"
                     class="filter-btn px-3 py-1.5 rounded-full border border-emerald-900/50 bg-emerald-950/20 text-emerald-400 text-xs hover:bg-emerald-900/40 transition-colors whitespace-nowrap"
@@ -158,33 +196,42 @@
 
         <!-- Filters row 2: Dia da semana -->
         <div class="flex gap-2 overflow-x-auto custom-scroll w-full pb-1 shrink-0" id="day-filter-container">
-            <span class="text-[10px] text-slate-400 uppercase self-center pr-1 whitespace-nowrap"><i
+            <span class="text-xs text-slate-400 uppercase self-center pr-1 whitespace-nowrap"><i
                     class="fa-regular fa-calendar mr-1"></i>Dia:</span>
             <button onclick="setDayFilter('all')"
-                class="day-filter-btn active px-3 py-1 rounded-full border border-slate-700 bg-slate-800 text-[11px] font-semibold text-white whitespace-nowrap"
+                class="day-filter-btn px-3 py-1 rounded-full border border-slate-700 bg-slate-900 text-xs text-slate-300 hover:bg-slate-800 whitespace-nowrap"
                 data-target="all">Todos</button>
             <button onclick="setDayFilter('seg')"
-                class="day-filter-btn px-3 py-1 rounded-full border border-slate-700 bg-slate-900 text-[11px] text-slate-300 hover:bg-slate-800 whitespace-nowrap"
+                class="day-filter-btn px-3 py-1 rounded-full border border-slate-700 bg-slate-900 text-xs text-slate-300 hover:bg-slate-800 whitespace-nowrap"
                 data-target="seg">Segunda</button>
             <button onclick="setDayFilter('ter')"
-                class="day-filter-btn px-3 py-1 rounded-full border border-slate-700 bg-slate-900 text-[11px] text-slate-300 hover:bg-slate-800 whitespace-nowrap"
+                class="day-filter-btn px-3 py-1 rounded-full border border-slate-700 bg-slate-900 text-xs text-slate-300 hover:bg-slate-800 whitespace-nowrap"
                 data-target="ter">Terça</button>
             <button onclick="setDayFilter('qua')"
-                class="day-filter-btn px-3 py-1 rounded-full border border-slate-700 bg-slate-900 text-[11px] text-slate-300 hover:bg-slate-800 whitespace-nowrap"
+                class="day-filter-btn px-3 py-1 rounded-full border border-slate-700 bg-slate-900 text-xs text-slate-300 hover:bg-slate-800 whitespace-nowrap"
                 data-target="qua">Quarta</button>
             <button onclick="setDayFilter('qui')"
-                class="day-filter-btn px-3 py-1 rounded-full border border-slate-700 bg-slate-900 text-[11px] text-slate-300 hover:bg-slate-800 whitespace-nowrap"
+                class="day-filter-btn px-3 py-1 rounded-full border border-slate-700 bg-slate-900 text-xs text-slate-300 hover:bg-slate-800 whitespace-nowrap"
                 data-target="qui">Quinta</button>
             <button onclick="setDayFilter('sex')"
-                class="day-filter-btn px-3 py-1 rounded-full border border-slate-700 bg-slate-900 text-[11px] text-slate-300 hover:bg-slate-800 whitespace-nowrap"
+                class="day-filter-btn px-3 py-1 rounded-full border border-slate-700 bg-slate-900 text-xs text-slate-300 hover:bg-slate-800 whitespace-nowrap"
                 data-target="sex">Sexta</button>
             <button onclick="setDayFilter('sem-dia')"
-                class="day-filter-btn px-3 py-1 rounded-full border border-slate-700 bg-slate-900 text-[11px] text-slate-300 hover:bg-slate-800 whitespace-nowrap"
+                class="day-filter-btn px-3 py-1 rounded-full border border-slate-700 bg-slate-900 text-xs text-slate-300 hover:bg-slate-800 whitespace-nowrap"
                 data-target="sem-dia">Sem dia definido</button>
         </div>
 
+        <!-- Aviso de filtro sem resultado: o role="status" fica sempre na página, para o leitor de tela anunciar o texto -->
+        <div role="status" class="shrink-0">
+            <div id="sem-resultado" class="flex flex-wrap items-center gap-2" hidden>
+                <p class="text-sm text-slate-200">Nenhuma tarefa com esses filtros.</p>
+                <button type="button" onclick="limparFiltros()"
+                    class="px-3 py-1.5 rounded-full border border-slate-700 bg-slate-800 text-xs font-semibold text-white">Limpar filtros</button>
+            </div>
+        </div>
+
         <!-- Kanban Board Area -->
-        <div class="flex gap-4 overflow-x-auto overflow-y-hidden custom-scroll flex-grow pb-4 items-start"
+        <div class="flex gap-4 overflow-x-auto overflow-y-hidden custom-scroll flex-grow pt-3 pb-4 items-start"
             id="kanban-board">
 
             <div class="flex-shrink-0 w-72 bg-slate-900/50 border border-slate-800 rounded-xl flex flex-col max-h-full">
@@ -193,7 +240,7 @@
                     <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2"><i
                             class="fa-solid fa-inbox"></i> Backlog Geral</h2>
                     <span
-                        class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full font-mono count-badge">0</span>
+                        class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full font-mono count-badge">0</span>
                 </div>
                 <div class="p-2 flex-grow overflow-y-auto custom-scroll kanban-col space-y-2" tabindex="0" role="region" aria-label="Coluna Backlog Geral" data-stage="0"></div>
             </div>
@@ -204,7 +251,7 @@
                     <h2 class="text-xs font-bold text-sky-400 uppercase tracking-wider flex items-center gap-2"><i
                             class="fa-solid fa-list-ul"></i> To-Do (Semana)</h2>
                     <span
-                        class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full font-mono count-badge">0</span>
+                        class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full font-mono count-badge">0</span>
                 </div>
                 <div class="p-2 flex-grow overflow-y-auto custom-scroll kanban-col space-y-2" tabindex="0" role="region" aria-label="Coluna To-Do (Semana)" data-stage="1"></div>
             </div>
@@ -212,14 +259,14 @@
             <div class="flex-shrink-0 w-72 bg-slate-900/80 border-2 border-indigo-900/30 rounded-xl flex flex-col max-h-full shadow-lg relative"
                 id="wip-column">
                 <div
-                    class="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-widest shadow-md whitespace-nowrap z-10">
+                    class="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-widest shadow-md whitespace-nowrap z-10">
                     Foco Atual (Limit: 1)</div>
                 <div
                     class="p-3 border-b border-slate-800/50 flex justify-between items-center bg-indigo-950/20 rounded-t-xl shrink-0 pt-4">
                     <h2 class="text-xs font-bold text-indigo-400 uppercase tracking-wider flex items-center gap-2"><i
                             class="fa-solid fa-spinner fa-spin-pulse"></i> Doing</h2>
                     <span
-                        class="text-[10px] bg-indigo-900/50 text-indigo-200 px-2 py-0.5 rounded-full font-mono count-badge">0</span>
+                        class="text-xs bg-indigo-900/50 text-indigo-200 px-2 py-0.5 rounded-full font-mono count-badge">0</span>
                 </div>
                 <div class="p-2 flex-grow overflow-y-auto custom-scroll kanban-col space-y-2 min-h-[150px]"
                     tabindex="0" role="region" aria-label="Coluna Doing" data-stage="2"></div>
@@ -231,7 +278,7 @@
                     <h2 class="text-xs font-bold text-amber-500 uppercase tracking-wider flex items-center gap-2"><i
                             class="fa-solid fa-vial-circle-check"></i> QA / Testes</h2>
                     <span
-                        class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full font-mono count-badge">0</span>
+                        class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full font-mono count-badge">0</span>
                 </div>
                 <div class="p-2 flex-grow overflow-y-auto custom-scroll kanban-col space-y-2" tabindex="0" role="region" aria-label="Coluna QA / Testes" data-stage="3"></div>
             </div>
@@ -243,7 +290,7 @@
                     <h2 class="text-xs font-bold text-emerald-500 uppercase tracking-wider flex items-center gap-2"><i
                             class="fa-solid fa-check-double"></i> Concluído</h2>
                     <span
-                        class="text-[10px] bg-emerald-900/30 text-emerald-400 px-2 py-0.5 rounded-full font-mono count-badge">0</span>
+                        class="text-xs bg-emerald-900/30 text-emerald-400 px-2 py-0.5 rounded-full font-mono count-badge">0</span>
                 </div>
                 <div class="p-2 flex-grow overflow-y-auto custom-scroll kanban-col space-y-2" tabindex="0" role="region" aria-label="Coluna Concluído" data-stage="4"></div>
             </div>
@@ -252,6 +299,12 @@
     </main>
 
     <script>
+        // A ALTURA DO CABEÇALHO VAI PARA O CSS: o que recebe o foco não fica atrás dele
+        const cabecalho = document.querySelector('header');
+        new ResizeObserver(() => {
+            document.documentElement.style.setProperty('--altura-cabecalho', `${cabecalho.offsetHeight}px`);
+        }).observe(cabecalho);
+
         // Estrutura de dados granular, conforme a divisão setorial completa (A/B/C/D)
         const initialTasks = [
             // A - MedTrem
@@ -376,6 +429,13 @@
             renderBoard();
         }
 
+        function limparFiltros() {
+            setFilter('all');
+            setDayFilter('all');
+            /* O botão some junto com o aviso: o foco vai para o primeiro filtro */
+            document.querySelector('.filter-btn[data-target="all"]').focus();
+        }
+
         function taskPassesFilters(task) {
             if (currentFilter !== 'all' && task.project !== currentFilter) return false;
             if (currentDayFilter === 'sem-dia' && task.day) return false;
@@ -401,6 +461,9 @@
                 if (badge) badge.textContent = stageCounts[stage];
             });
 
+            const mostradas = Object.values(stageCounts).reduce((soma, n) => soma + n, 0);
+            document.getElementById('sem-resultado').hidden = mostradas > 0 || tasks.length === 0;
+
             const wipCounterEl = document.getElementById('wip-counter');
             const wipColEl = document.getElementById('wip-column');
             const totalWip = tasks.filter(t => t.stage === 2).length;
@@ -424,15 +487,15 @@
                      draggable="true" data-id="${task.id}" style="border-left-width: 3px;">
                     <div class="flex justify-between items-start gap-2">
                         <h3 class="text-xs font-semibold text-slate-200 leading-snug ${isDone ? 'line-through text-slate-400' : ''}">${task.title}</h3>
-                        <i class="fa-solid ${meta.icon} text-[10px] opacity-70 mt-0.5" title="${meta.name}"></i>
+                        <i class="fa-solid ${meta.icon} text-xs opacity-70 mt-0.5" title="${meta.name}"></i>
                     </div>
-                    <p class="text-[10px] text-slate-400 leading-relaxed line-clamp-2">${task.desc}</p>
+                    <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">${task.desc}</p>
                     <div class="flex justify-between items-center mt-1 pt-2 border-t border-slate-700/50">
                         <div class="flex items-center gap-1.5">
-                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-900/50 uppercase font-semibold text-slate-400 group-hover:text-slate-300 transition-colors">${meta.name}</span>
+                            <span class="text-xs px-1.5 py-0.5 rounded bg-slate-900/50 uppercase font-semibold text-slate-400 group-hover:text-slate-300 transition-colors">${meta.name}</span>
                             ${dayBadge}
                         </div>
-                        ${task.stage === 1 ? `<button onclick="moveToWIP('${task.id}')" class="text-[9px] bg-indigo-900/50 text-indigo-300 hover:text-white px-2 py-0.5 rounded border border-indigo-700 transition-colors z-10 relative">Puxar</button>` : ''}
+                        ${task.stage === 1 ? `<button onclick="moveToWIP('${task.id}')" class="text-xs bg-indigo-900/50 text-indigo-300 hover:text-white px-2 py-0.5 rounded border border-indigo-700 transition-colors z-10 relative">Puxar</button>` : ''}
                     </div>
                 </div>
             `;

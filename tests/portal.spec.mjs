@@ -10,6 +10,28 @@ test('o portal não depende de CDN para pintar', async ({ page }) => {
   expect(externos).toEqual([]);
 });
 
+test('ícone e cartão de compartilhamento existem no endereço declarado', async ({ page, request }) => {
+  await page.goto('/');
+  for (const href of await page.locator('link[rel*="icon"]').evaluateAll((els) => els.map((e) => e.href))) {
+    expect((await request.get(href)).status(), href).toBe(200);
+  }
+  const imagem = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(imagem).toMatch(/^https:\/\/douglasabnovato\.github\.io\/dashboards\//);
+  expect((await request.get(imagem.replace('https://douglasabnovato.github.io/dashboards', ''))).status()).toBe(200);
+});
+
+test('cada dashboard aberto direto também tem ícone', async ({ page, request }) => {
+  await page.goto('/');
+  const paginas = await page.locator('a[href$=".html"]').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('href')))]);
+  expect(paginas.length).toBe(3);
+  for (const pagina of paginas) {
+    const html = await (await request.get('/' + pagina)).text();
+    const icone = html.match(/<link rel="icon" href="([^"]+)"/)?.[1];
+    expect(icone, pagina).toBeTruthy();
+    expect((await request.get(new URL(icone, new URL('/' + pagina, page.url())).href)).status(), pagina).toBe(200);
+  }
+});
+
 test('abrir um dashboard mostra o visualizador e voltar retorna ao início', async ({ page }) => {
   await page.goto('/');
   await page.locator('button[onclick^="loadInViewer"]').first().click();
@@ -25,7 +47,7 @@ test('em 375 px não há rolagem horizontal', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
 
-/* Os dashboards pedem Tailwind e Chart.js por CDN (#17). Neste teste o que importa é o
+/* Os dashboards pedem o Chart.js, a fonte Inter e o Font Awesome a sites de fora. Neste teste o que importa é o
    portal: a rede externa responde vazio na hora, e o "carregando" some sem depender dela (#26). */
 async function cortarRedeExterna(page) {
   await page.route(

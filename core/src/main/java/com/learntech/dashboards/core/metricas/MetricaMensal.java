@@ -1,4 +1,4 @@
-// Linha mensal do relatório de tráfego pago (valores como vieram do relatório auditado)
+// Linha mensal do relatório de tráfego pago (valores ilustrativos, não confirmados)
 package com.learntech.dashboards.core.metricas;
 
 import java.math.BigDecimal;

@@ -4,8 +4,8 @@
                 xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
     <ui:define name="titulo">Analytics</ui:define>
     <ui:define name="conteudo">
-        <h1>Histórico Real de Tráfego Pago</h1>
-        <p class="lead">Conta Byte Class 01 · Meta Ads (Facebook e Instagram) · Juiz de Fora, raio de 20 km.</p>
+        <h1>Histórico de Exemplo de Tráfego Pago</h1>
+        <p class="lead">Conta de exemplo (Byte Class 01) · Meta Ads (Facebook e Instagram) · Juiz de Fora, raio de 20 km.</p>
 
         <h:form id="form">
             <div class="filtros">
@@ -78,7 +78,7 @@
                     </section>
 
                     <p:dataTable value="#{analytics.painel.meses()}" var="m" styleClass="tabela" reflow="true">
-                        <f:facet name="header">Tabela consolidada (dados auditados do relatório)</f:facet>
+                        <f:facet name="header">Tabela consolidada (números ilustrativos)</f:facet>
                         <p:column headerText="Mês">#{m.rotulo()}</p:column>
                         <p:column headerText="Gasto (R$)">#{fmt.moeda(m.gasto())}</p:column>
                         <p:column headerText="Cliques">#{fmt.inteiro(m.cliques())}</p:column>

@@ -1,38 +1,12 @@
-> **Projeto de estudo (N1).** Estado atual em [docs/MVP.md](docs/MVP.md); avaliação antiga (30/10/2026) em [docs/AVALIACAO.md](docs/AVALIACAO.md).
-
 # learnTECH OS — Growth Hub (Java)
+
+**No ar (portal):** https://douglasabnovato.github.io/dashboards/
+
+> **Projeto de estudo.** Os números são ilustrativos. No ar está só o portal estático; a versão em Java roda no computador.
 
 Sistema de gestão tática, análise de performance e simulador de tráfego pago do ecossistema **learnTECH**, com foco na BU **ByteClass**. Esta versão 2.0 reescreve a suíte HTML original em **Java**: API em Spring Boot e interface em JSF/PrimeFaces, usando os mesmos dados, fórmulas, presets e regras.
 
-> **Estado em 16/11/2026:** O GitHub Pages publica só o portal estático (`index.html`), no modo legado (branch `main`, pasta `/`). A versão Java não está publicada: os endereços do Render abaixo são os esperados, se a publicação for feita. Portal: `npm ci`, `npm run css`, `npx playwright install chromium` e `npm test`, com Node 22.12 ou mais novo (porta 4173; outra porta com `PORTA_PORTAL=4791 npm test` no Bash ou `$env:PORTA_PORTAL=4791; npm test` no PowerShell). Critérios em [docs/MVP.md](docs/MVP.md).
-
-## Estado e próximos passos (ciclo de 16/11/2026)
-
-**Estado:** Estudo (N1), 10 de 10 critérios aplicáveis atendidos; **Finalizado: sim**. O critério 9 atende desde 16/11/2026: com os alertas do Dependabot ligados (#23), há 0 alertas abertos e o `npm audit --omit=dev` dá 0. A `main` exige PR e os jobs `build` e `portal` do CI verdes (ruleset `principal-protegida`). Detalhes em [`docs/MVP.md`](docs/MVP.md).
-
-**No ar:** o portal em https://douglasabnovato.github.io/dashboards/ respondeu 200 em 16/11/2026. A versão Java não está publicada; é estudo local até a decisão da #10.
-
-**O que foi feito neste ciclo** (PR feature → `developer/sprint-2026-11-19`; a `main` espera a revisão do responsável)
-- Analytics v1 com região `main` e títulos em ordem nos 3 dashboards; o axe passou a barrar também as violações moderadas (#16).
-- O teste do portal "em claro e escuro" repetia a mesma tela, porque o portal não tem tema escuro; agora roda em 1280 px e 375 px.
-- `@axe-core/playwright` 4.14.0 e `@playwright/test` 1.65.1; porta do portal por `PORTA_PORTAL`.
-- Critério 9 corrigido para "Parcial" (Dependabot desligado); `docs/DEPLOY.md` com o estado real.
-
-**Ciclos anteriores:** números ilustrativos e ruleset da `main` (PR #22, 10/11/2026); axe e teclado no CI (PR #18, 07/11/2026); carregando e erro no visualizador (03/11/2026). Todos já estão na `main`.
-
-**Próximos passos**
-- #10 Decidir a publicação da versão Java no Render (responsável).
-- #11 Padronizar as fórmulas de ROAS, CPA e CAC.
-- #17 Tirar o Tailwind Play CDN dos dashboards antigos.
-- #26 Estabilizar o teste do erro com "Tentar de novo" (na sprint desde 18/11/2026).
-- #24 Receber atualizações semanais de dependências e actions (`.github/dependabot.yml` na sprint desde 18/11/2026).
-- O Tailwind 4 no portal (#25) ficou fora: versão maior sem ganho para um critério do N1.
-
-**Onde está a documentação**
-- Estado dos critérios: [`docs/MVP.md`](docs/MVP.md)
-- Plano do ciclo, com as fontes da pesquisa: [`docs/PLANO-DE-ACAO.md`](docs/PLANO-DE-ACAO.md)
-- Hospedagem (Pages e Render): [`docs/DEPLOY.md`](docs/DEPLOY.md)
-- Arquitetura: [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md)
+Estado e critérios: [docs/MVP.md](docs/MVP.md). O que falta: [issues abertas](https://github.com/douglasabnovato/dashboards/issues). Ciclos anteriores: [docs/HISTORICO.md](docs/HISTORICO.md).
 
 ## Em produção
 
@@ -58,6 +32,11 @@ Sistema de gestão tática, análise de performance e simulador de tráfego pago
 | `web/` | Spring Boot 3.5, JoinFaces 5.5, PrimeFaces 15, Spring Security | Páginas Início, Analytics, Simulador, Guia e Kanban (com login) |
 
 ## Telas
+
+<img src="docs/imagens/inicio-1280.jpg" width="560" alt="Início do portal a 1280 px: barra com Home e Visualizador, quadro Visão Geral do Ecossistema com o aviso de números ilustrativos, cartões Analytics Baseline v1.0 e Analytics v2.0 com o botão Visualizar e o cartão do Tactical Kanban OS com Abrir Quadro">
+<img src="docs/imagens/visualizador-375.jpg" width="220" alt="Visualizador a 375 px com o Analytics Baseline v1.0 aberto: seletor Trocar de painel, título ByteClass Analytics, aviso de números ilustrativos, abas Histórico de Exemplo e Simulador de Cenários e filtro por fase">
+
+*Capturas de 26/12/2026, da versão deste README rodando no computador.*
 
 - **Início**: cartões de acesso aos módulos (substitui o `index.html` com iframe).
 - **Analytics**: histórico Out/25 a Jul/26 com filtro por fase, KPIs (investimento, conversas, custo por conversa, CPC, CTR do relatório), gráfico de gasto × conversas, gráfico de CPC × custo por conversa, tabela mensal e diagnóstico.
@@ -88,14 +67,14 @@ Pré-requisitos: **JDK 21** e **Maven 3.9** (ou o IntelliJ, que traz o Maven emb
 ```bash
 mvn verify                                   # compila e roda todos os testes
 
-# terminal 1 — API em http://localhost:8081 (H2 em ./data, criado na primeira execução)
+# terminal 1, na raiz do projeto — API em http://localhost:8081 (H2 em ./data, criado na primeira execução)
 DASHBOARDS_API_KEY=troque-esta-chave mvn -pl api -am spring-boot:run
 
-# terminal 2 — Web em http://localhost:8080
+# terminal 2, na raiz do projeto — Web em http://localhost:8080
 DASHBOARDS_API_KEY=troque-esta-chave KANBAN_SENHA=sua-senha mvn -pl web -am spring-boot:run
 ```
 
-No Windows (PowerShell), defina as variáveis antes: `$env:DASHBOARDS_API_KEY="troque-esta-chave"`.
+No Git Bash, os comandos acima funcionam como estão. No PowerShell, defina as variáveis antes: `$env:DASHBOARDS_API_KEY="troque-esta-chave"`.
 
 O login do Kanban usa `KANBAN_USUARIO` (padrão `admin`) e `KANBAN_SENHA`. Sem `KANBAN_SENHA`, o Kanban fica bloqueado. Sem `DASHBOARDS_API_KEY` na API, as rotas do Kanban respondem 401.
 
@@ -104,6 +83,17 @@ O login do Kanban usa `KANBAN_USUARIO` (padrão `admin`) e `KANBAN_SENHA`. Sem `
 - `core`: KPIs contra o relatório (1.007 conversas, CPA R$ 9,27, CPC R$ 0,94), totais de cada fase, fórmulas e presets do simulador, limites das faixas de ROAS, WIP Limit e filtros.
 - `api`: integração com H2 + Flyway (dados originais, filtros, 400/401/404/409).
 - `web`: formatação pt-BR, JSON dos gráficos, beans com API simulada, cliente HTTP contra servidor real (PATCH e 409) e fumaça das páginas.
+
+Portal estático (`index.html`), no navegador, com Node 22.12 ou mais novo:
+
+```bash
+npm ci
+npm run links                      # confere os links do portal
+npm run css                        # gera o CSS do portal e dos 3 dashboards; rode ao mudar uma classe do Tailwind
+npx playwright install chromium    # uma vez
+npm test                           # Playwright com axe; sobe o portal sozinho na porta 4173 (outra com PORTA_PORTAL=4300 npm test)
+npx http-server . -p 4173 -a 127.0.0.1   # só para abrir o portal: http://127.0.0.1:4173
+```
 
 ## Publicar (gratuito)
 
@@ -135,6 +125,10 @@ dashboards/
 ├── render.yaml, .env.example
 └── pom.xml
 ```
+
+## Licença
+
+Sem licença definida: o código pode ser lido, e o uso depende de autorização do autor.
 
 ## Autor
 

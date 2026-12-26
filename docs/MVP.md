@@ -25,13 +25,13 @@ A versão Java (API e web) é estudo local até o responsável decidir a #10; os
 | 9 | Segurança e conformidade | Atende | `gh api "repos/douglasabnovato/dashboards/dependabot/alerts?state=open&per_page=100"`, 16/11/2026 11h59: 0 alertas abertos (alertas ligados pelo responsável nesse dia; o grafo de dependências lê também os `pom.xml`: 16 pacotes Maven no SBOM). `npm audit --omit=dev` depois do `npm ci`, 16/11/2026 12h22: 0 vulnerabilidades. Sem segredo no código: senhas e chaves só por variável (`.env.example` só com nomes). Portal estático, sem dado pessoal; os dados da migração `V2__dados_originais.sql` são métricas e tarefas, sem nome nem e-mail. Números dos dashboards marcados como ilustrativos (decisão D4), com teste | #23 |
 | 10 | Entrega confiável | Atende | `gh api repos/douglasabnovato/dashboards/rules/branches/main`, 16/11/2026: `deletion`, `non_fast_forward`, `pull_request` e `required_status_checks`; o ruleset `principal-protegida` exige os jobs `build` e `portal` | — |
 | 11 | Testes dos fluxos críticos | Atende | Run [43799414312](https://github.com/douglasabnovato/dashboards/actions/runs/43799414312) da `main`, 16/11/2026: job `build` com `mvn -B verify` (core, api e web, `Skipped: 0`) e job `portal` com `12 passed`, sem `skipped`; job `portal` no run [43809970018](https://github.com/douglasabnovato/dashboards/actions/runs/43809970018) do PR #27, 16/11/2026: `13 passed`, sem `skipped` | — |
-| 12 | Documentação honesta | Atende | README e `docs/DEPLOY.md` conferidos em 16/11/2026: dizem que só o portal está no ar (Pages no modo legado, `main` e pasta `/`) e que o CI já roda o `mvn -B verify`; uma tabela só, resumo batendo com ela | — |
+| 12 | Documentação honesta | Atende | README e `docs/DEPLOY.md` conferidos em 16/11/2026: dizem que só o portal está no ar (Pages no modo legado, `main` e pasta `/`) e que o CI já roda o `mvn -B verify`; uma tabela só, resumo batendo com ela. Em 12/12/2026: README com o estado depois do PR #33, 2 capturas do portal publicado (início a 1280 px e visualizador a 375 px, em `docs/imagens/`) e portal com HTTP 200 (#37) | — |
 
 ### Teclado nos dashboards (09/11/2026, Playwright local, Chromium)
 
 Lista de cada parada do Tab conferida por `tests/acessibilidade.spec.mjs`: todas com nome acessível e foco visível.
 
-- **Analytics v1:** botões "Histórico Real" e "Simulador de Cenários" e os 4 filtros de fase.
+- **Analytics v1:** botões "Histórico de Exemplo" e "Simulador de Cenários" e os 4 filtros de fase.
 - **Analytics v2:** abas "Dashboard & Simulador" e "Guia", modos, 3 presets, 4 filtros de fase e os 4 sliders do simulador (agora com nome).
 - **Kanban semanal:** "Reset", filtros de projeto e de dia (com `aria-pressed`), as 5 colunas (roláveis por teclado) e os cartões com "Puxar".
 
@@ -44,7 +44,7 @@ Lista de cada parada do Tab conferida por `tests/acessibilidade.spec.mjs`: todas
 ## Próximas tarefas
 
 - Decidir publicar no Render e no Neon ou manter como estudo (responsável, #10).
-- Próximos passos, as 3 issues com o rótulo `proximo-passo`: padronizar as fórmulas de ROAS, CPA e CAC (#11); tirar o Tailwind Play CDN dos dashboards (#17); teste do erro estável (#26, já na sprint, com o rótulo até o merge na `main`).
+- Próximos passos, as 3 issues com o rótulo `proximo-passo`: padronizar as fórmulas de ROAS, CPA e CAC (#11); tirar o Tailwind Play CDN dos dashboards (#17, feito em 25/12/2026, com o rótulo até o merge na `main`); teste do erro estável (#26, já na sprint, com o rótulo até o merge na `main`).
 - Atualizações semanais de dependências (#24, na sprint). O Tailwind 4 no portal (#25) ficou fora: troca de versão maior sem ganho para um critério do N1.
 
 ## Fora do MVP
@@ -53,6 +53,9 @@ Integração direta com Meta Ads e CRM, publicação da versão Java até o resp
 
 ## Histórico
 
+- 26/12/2026 (na branch, ainda fora da `main`): no celular, o que recebe o foco não fica mais atrás do cabeçalho, no portal e no Kanban; 4 testes novos em `tests/foco-cabecalho.spec.mjs` (52 no total, na máquina local). Nenhum critério muda.
+- 25/12/2026 (na branch, ainda fora da `main`): ícone próprio (some o 404 do `favicon.ico` no console), cartão de compartilhamento de 1200 x 630 com teste do endereço, `postcss-selector-parser` 6.1.6 no lock (`npm audit --package-lock-only`: 0) e README mais curto, com os ciclos antigos em `HISTORICO.md`. Lighthouse do site no ar, celular, mediana de 3: desempenho 100, acessibilidade 100, boas práticas 96, SEO 100. Resumo segue 10 de 10.
+- 12/12/2026: critério 12 conferido de novo: README no estado depois do PR #33 (sprint de 19/11/2026 na `main`), com 2 capturas do portal e HTTP 200 (#37). Alertas abertos: 0. Resumo segue 10 de 10.
 - 16/11/2026, 12h22: critério 9 de "Parcial" para "Atende". Antes, a API de alertas do Dependabot respondia 403 (alertas desligados, engenharia#33). Com os alertas ligados, 0 abertos e audit de produção 0. Resumo de 9 para 10 de 10.
 
 ### Tabela de 10/11/2026 (ciclo da faixa de 90%), substituída em 16/11/2026
@@ -95,7 +98,7 @@ Os demais critérios (1, 2, 4, 6, 11 e 12) estavam como na tabela atual; 5 e 7, 
 
 Lista de cada parada do Tab conferida por `tests/acessibilidade.spec.mjs`: todas com nome acessível e foco visível.
 
-- **Analytics v1:** botões "Histórico Real" e "Simulador de Cenários" e os 4 filtros de fase.
+- **Analytics v1:** botões "Histórico de Exemplo" e "Simulador de Cenários" e os 4 filtros de fase.
 - **Analytics v2:** abas "Dashboard & Simulador" e "Guia", modos, 3 presets, 4 filtros de fase e os 4 sliders do simulador (agora com nome).
 - **Kanban semanal:** "Reset", filtros de projeto e de dia (com `aria-pressed`), as 5 colunas (roláveis por teclado) e os cartões com "Puxar".
 
