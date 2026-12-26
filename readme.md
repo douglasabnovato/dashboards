@@ -34,7 +34,7 @@ Estado e critérios: [docs/MVP.md](docs/MVP.md). O que falta: [issues abertas](h
 ## Telas
 
 <img src="docs/imagens/inicio-1280.jpg" width="560" alt="Início do portal a 1280 px: barra com Home e Visualizador, quadro Visão Geral do Ecossistema com o aviso de números ilustrativos, cartões Analytics Baseline v1.0 e Analytics v2.0 com o botão Visualizar e o cartão do Tactical Kanban OS com Abrir Quadro">
-<img src="docs/imagens/visualizador-375.jpg" width="220" alt="Visualizador a 375 px com o Analytics Baseline v1.0 aberto: seletor Troca Rápida, título ByteClass Analytics, aviso de números ilustrativos, abas Histórico e Simulador de Cenários e filtro por fase">
+<img src="docs/imagens/visualizador-375.jpg" width="220" alt="Visualizador a 375 px com o Analytics Baseline v1.0 aberto: seletor Troca Rápida, título ByteClass Analytics, aviso de números ilustrativos, abas Histórico de Exemplo e Simulador de Cenários e filtro por fase">
 
 *Capturas do portal publicado em 12/12/2026.*
 
