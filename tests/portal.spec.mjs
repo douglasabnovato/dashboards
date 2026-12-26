@@ -20,6 +20,18 @@ test('ícone e cartão de compartilhamento existem no endereço declarado', asyn
   expect((await request.get(imagem.replace('https://douglasabnovato.github.io/dashboards', ''))).status()).toBe(200);
 });
 
+test('cada dashboard aberto direto também tem ícone', async ({ page, request }) => {
+  await page.goto('/');
+  const paginas = await page.locator('a[href$=".html"]').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('href')))]);
+  expect(paginas.length).toBe(3);
+  for (const pagina of paginas) {
+    const html = await (await request.get('/' + pagina)).text();
+    const icone = html.match(/<link rel="icon" href="([^"]+)"/)?.[1];
+    expect(icone, pagina).toBeTruthy();
+    expect((await request.get(new URL(icone, new URL('/' + pagina, page.url())).href)).status(), pagina).toBe(200);
+  }
+});
+
 test('abrir um dashboard mostra o visualizador e voltar retorna ao início', async ({ page }) => {
   await page.goto('/');
   await page.locator('button[onclick^="loadInViewer"]').first().click();
