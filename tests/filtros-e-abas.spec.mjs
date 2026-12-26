@@ -1,4 +1,5 @@
 /* Filtro sem resultado no Kanban, e abas e filtros inteiros na tela estreita */
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const KANBAN = '/kanban/1-weekly_dashboard-31-07-2026.html';
@@ -77,3 +78,31 @@ function cortados(page, seletor) {
   });
 }
 /* fim de filtros-e-abas.spec.mjs */
+
+/* O destaque segue a escolha: um filtro em cada linha com cor própria, e os outros sem destaque */
+test('kanban: só o filtro escolhido fica destacado, em cada linha', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(KANBAN);
+  await page.addStyleTag({ content: '*{transition:none!important}' });
+  const destacados = (linha) => page.locator(linha).evaluateAll((els) => {
+    const brilho = (cor) => {
+      const [r, g, b, a = 1] = cor.match(/[\d.]+/g).map(Number);
+      return ((r * 299 + g * 587 + b * 114) / 1000) * a;
+    };
+    return els.filter((el) => brilho(getComputedStyle(el).backgroundColor) > 150).map((el) => el.dataset.target);
+  });
+  const conferir = async (projeto, dia) => {
+    await page.mouse.move(0, 0);
+    expect(await destacados('.filter-btn')).toEqual([projeto]);
+    expect(await destacados('.day-filter-btn')).toEqual([dia]);
+  };
+  await conferir('all', 'all');
+  for (const projeto of ['medtrem', 'byteclass', 'volta', 'ecossistema']) {
+    await page.locator(`.filter-btn[data-target="${projeto}"]`).click();
+    await conferir(projeto, 'all');
+  }
+  await page.locator('.day-filter-btn[data-target="qua"]').click();
+  await conferir('ecossistema', 'qua');
+  const { violations } = await new AxeBuilder({ page }).include('#filter-container').include('#day-filter-container').analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+});
