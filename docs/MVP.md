@@ -31,7 +31,7 @@ A versão Java (API e web) é estudo local até o responsável decidir a #10; os
 
 Lista de cada parada do Tab conferida por `tests/acessibilidade.spec.mjs`: todas com nome acessível e foco visível.
 
-- **Analytics v1:** botões "Histórico Real" e "Simulador de Cenários" e os 4 filtros de fase.
+- **Analytics v1:** botões "Histórico de Exemplo" e "Simulador de Cenários" e os 4 filtros de fase.
 - **Analytics v2:** abas "Dashboard & Simulador" e "Guia", modos, 3 presets, 4 filtros de fase e os 4 sliders do simulador (agora com nome).
 - **Kanban semanal:** "Reset", filtros de projeto e de dia (com `aria-pressed`), as 5 colunas (roláveis por teclado) e os cartões com "Puxar".
 

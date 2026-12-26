@@ -47,7 +47,7 @@ public final class SimuladorFunil {
         String roasTxt = roas.setScale(2, RoundingMode.HALF_UP).toPlainString().replace('.', ',');
         if (p.orcamentoDiario().compareTo(ORCAMENTO_BAIXO) <= 0) {
             return "Alerta de Orçamento Reduzido (R$ " + p.orcamentoDiario().stripTrailingZeros().toPlainString()
-                    + "/dia): Tal como observado na Fase 3 do histórico real, verbas na faixa dos R$ 20/dia encarecem a "
+                    + "/dia): Tal como observado na Fase 3 do histórico de exemplo, verbas na faixa dos R$ 20/dia encarecem a "
                     + "conversa no WhatsApp (+24%). Mantenha entre R$ 40 e R$ 60/dia.";
         }
         if (faixa == FaixaRoas.PREJUIZO || faixa == FaixaRoas.MARGEM_APERTADA) {

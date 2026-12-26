@@ -51,7 +51,7 @@
         <div class="flex items-center gap-3 flex-wrap">
           <h1 class="text-2xl font-bold text-white tracking-tight">ByteClass Analytics</h1>
           <span class="bg-indigo-500/20 text-indigo-300 text-xs px-2.5 py-1 rounded-full font-semibold border border-indigo-500/30">
-            v1.0 — Dados Auditados
+            v1.0 — Números Ilustrativos
           </span>
           <span class="bg-slate-800 text-slate-300 text-xs px-2.5 py-1 rounded-full font-medium border border-slate-700">
             BU: Education (ByteClass)
@@ -64,7 +64,7 @@
       <!-- BOTÕES DE MODO -->
       <div class="flex bg-slate-900/90 p-1.5 rounded-xl border border-slate-800 self-stretch md:self-auto">
         <button id="btn-mode-real" onclick="setMode('real')" class="flex-1 md:flex-none px-5 py-2 rounded-lg font-medium text-sm transition-all bg-indigo-600 text-white shadow-lg">
-          📊 Histórico Real (PDF)
+          📊 Histórico de Exemplo
         </button>
         <button id="btn-mode-sim" onclick="setMode('sim')" class="flex-1 md:flex-none px-5 py-2 rounded-lg font-medium text-sm transition-all text-slate-400 hover:text-white">
           🧪 Simulador de Cenários
@@ -471,7 +471,7 @@
     function updateExpertNoteSim(budget, cpa, conv, roas) {
       const note = document.getElementById('expert-note');
       if (budget <= 20) {
-        note.innerHTML = `⚠️ <b>Alerta de Orçamento Reduzido (R$ ${budget}/dia):</b> Tal como observado na Fase 3 do histórico real, orçamentos na faixa dos R$ 20/dia encarecem o custo por conversa (+24%). É recomendável manter entre R$ 40 e R$ 50/dia para otimização no leilão da Meta.`;
+        note.innerHTML = `⚠️ <b>Alerta de Orçamento Reduzido (R$ ${budget}/dia):</b> Tal como observado na Fase 3 do histórico de exemplo, orçamentos na faixa dos R$ 20/dia encarecem o custo por conversa (+24%). É recomendável manter entre R$ 40 e R$ 50/dia para otimização no leilão da Meta.`;
       } else if (roas < 2) {
         note.innerHTML = `⚠️ <b>Atenção à Margem (ROAS ${decimal(roas, 2)}x):</b> O retorno está próximo do ponto de equilíbrio. Aumentar a taxa de conversão do comercial no WhatsApp ou ajustar o Ticket Médio das formações vai alavancar a rentabilidade sem aumentar os custos com anúncios.`;
       } else {
