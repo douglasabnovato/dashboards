@@ -97,6 +97,11 @@
             font-size: 12px;
             letter-spacing: 0.05em;
         }
+
+        /* O que recebe o foco para abaixo do cabeçalho, que cresce no celular; 166px vale até o script medir */
+        main :is(a, button, input, select, [tabindex]) {
+            scroll-margin-top: calc(var(--altura-cabecalho, 166px) + 12px);
+        }
     </style>
     <!-- Gerado por npm run css. Fica depois do <style>: as classes do Tailwind valem sobre ele -->
     <link rel="stylesheet" href="../assets/dashboards.css">
@@ -254,6 +259,12 @@
     </main>
 
     <script>
+        // A ALTURA DO CABEÇALHO VAI PARA O CSS: o que recebe o foco não fica atrás dele
+        const cabecalho = document.querySelector('header');
+        new ResizeObserver(() => {
+            document.documentElement.style.setProperty('--altura-cabecalho', `${cabecalho.offsetHeight}px`);
+        }).observe(cabecalho);
+
         // Estrutura de dados granular, conforme a divisão setorial completa (A/B/C/D)
         const initialTasks = [
             // A - MedTrem

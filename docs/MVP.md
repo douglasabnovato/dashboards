@@ -53,6 +53,7 @@ Integração direta com Meta Ads e CRM, publicação da versão Java até o resp
 
 ## Histórico
 
+- 26/12/2026 (na branch, ainda fora da `main`): no celular, o que recebe o foco não fica mais atrás do cabeçalho, no portal e no Kanban; 4 testes novos em `tests/foco-cabecalho.spec.mjs` (52 no total, na máquina local). Nenhum critério muda.
 - 25/12/2026 (na branch, ainda fora da `main`): ícone próprio (some o 404 do `favicon.ico` no console), cartão de compartilhamento de 1200 x 630 com teste do endereço, `postcss-selector-parser` 6.1.6 no lock (`npm audit --package-lock-only`: 0) e README mais curto, com os ciclos antigos em `HISTORICO.md`. Lighthouse do site no ar, celular, mediana de 3: desempenho 100, acessibilidade 100, boas práticas 96, SEO 100. Resumo segue 10 de 10.
 - 12/12/2026: critério 12 conferido de novo: README no estado depois do PR #33 (sprint de 19/11/2026 na `main`), com 2 capturas do portal e HTTP 200 (#37). Alertas abertos: 0. Resumo segue 10 de 10.
 - 16/11/2026, 12h22: critério 9 de "Parcial" para "Atende". Antes, a API de alertas do Dependabot respondia 403 (alertas desligados, engenharia#33). Com os alertas ligados, 0 abertos e audit de produção 0. Resumo de 9 para 10 de 10.
