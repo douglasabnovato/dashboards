@@ -86,6 +86,8 @@ for (const { url, controles } of DASHBOARDS) {
       await page.getByRole('button', { name: /A - MedTrem/ }).click();
       await expect(page.getByRole('button', { name: /A - MedTrem/ })).toHaveAttribute('aria-pressed', 'true');
       await expect(page.getByRole('button', { name: 'All Projects' })).toHaveAttribute('aria-pressed', 'false');
+      /* A cor do filtro muda em 0,15 s: o axe só mede depois que as transições terminam, senão lê uma cor do meio do caminho */
+      await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a instanceof CSSTransition).map((a) => a.finished.catch(() => {}))));
       const violacoesFiltro = (await new AxeBuilder({ page }).analyze()).violations;
       expect(violacoesFiltro.map((v) => v.id)).toEqual([]);
       await page.getByRole('button', { name: 'All Projects' }).click();
