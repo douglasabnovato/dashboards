@@ -93,9 +93,32 @@
             }
         }
 
+        /* A classe flex do Tailwind venceria o atributo hidden */
+        #sem-resultado[hidden] {
+            display: none;
+        }
+
+        /* Sem aviso, a caixa vazia não abre um vão entre os filtros e o quadro */
+        [role="status"]:has(> [hidden]) {
+            margin-top: -16px;
+        }
+
         .day-badge {
             font-size: 12px;
             letter-spacing: 0.05em;
+        }
+
+        /* No celular, os filtros descem em vez de sair da tela, e o quadro guarda altura para os cartões */
+        @media (max-width: 639px) {
+            #filter-container.flex,
+            #day-filter-container.flex {
+                flex-wrap: wrap;
+                overflow: visible;
+            }
+
+            #kanban-board {
+                min-height: 420px;
+            }
         }
 
         /* O que recebe o foco para abaixo do cabeçalho, que cresce no celular; 166px vale até o script medir */
@@ -188,6 +211,15 @@
             <button onclick="setDayFilter('sem-dia')"
                 class="day-filter-btn px-3 py-1 rounded-full border border-slate-700 bg-slate-900 text-xs text-slate-300 hover:bg-slate-800 whitespace-nowrap"
                 data-target="sem-dia">Sem dia definido</button>
+        </div>
+
+        <!-- Aviso de filtro sem resultado: o role="status" fica sempre na página, para o leitor de tela anunciar o texto -->
+        <div role="status" class="shrink-0">
+            <div id="sem-resultado" class="flex flex-wrap items-center gap-2" hidden>
+                <p class="text-sm text-slate-200">Nenhuma tarefa com esses filtros.</p>
+                <button type="button" onclick="limparFiltros()"
+                    class="px-3 py-1.5 rounded-full border border-slate-700 bg-slate-800 text-xs font-semibold text-white">Limpar filtros</button>
+            </div>
         </div>
 
         <!-- Kanban Board Area -->
@@ -389,6 +421,13 @@
             renderBoard();
         }
 
+        function limparFiltros() {
+            setFilter('all');
+            setDayFilter('all');
+            /* O botão some junto com o aviso: o foco vai para o primeiro filtro */
+            document.querySelector('.filter-btn[data-target="all"]').focus();
+        }
+
         function taskPassesFilters(task) {
             if (currentFilter !== 'all' && task.project !== currentFilter) return false;
             if (currentDayFilter === 'sem-dia' && task.day) return false;
@@ -413,6 +452,9 @@
                 const badge = col.parentElement.querySelector('.count-badge');
                 if (badge) badge.textContent = stageCounts[stage];
             });
+
+            const mostradas = Object.values(stageCounts).reduce((soma, n) => soma + n, 0);
+            document.getElementById('sem-resultado').hidden = mostradas > 0 || tasks.length === 0;
 
             const wipCounterEl = document.getElementById('wip-counter');
             const wipColEl = document.getElementById('wip-column');
