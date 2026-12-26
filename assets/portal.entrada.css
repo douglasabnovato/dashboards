@@ -1,3 +1,14 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* No celular, todo botão e toda lista de escolha têm 44 px de altura para o dedo */
+@layer base {
+  @media (max-width: 767px) {
+    button,
+    select {
+      min-height: 44px;
+    }
+  }
+}
+/* fim de portal.entrada.css */
