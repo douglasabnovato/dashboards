@@ -126,6 +126,24 @@ for (const { url } of DASHBOARDS) {
   });
 }
 
+for (const width of [320, 375]) {
+  test(`analytics v2 em ${width} px: a página não rola para o lado e cada balão de ajuda abre dentro da tela`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto(DASHBOARDS[1].url);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const ajudas = page.locator('.has-tooltip:visible');
+    await expect(ajudas).toHaveCount(9);
+    for (const ajuda of await ajudas.all()) {
+      await ajuda.hover();
+      const balao = ajuda.locator('.tooltip-text');
+      await expect(balao).toBeVisible();
+      const { x, width: largura } = await balao.boundingBox();
+      expect(x).toBeGreaterThanOrEqual(0);
+      expect(x + largura).toBeLessThanOrEqual(width);
+    }
+  });
+}
+
 test('no visualizador, Tab entra no dashboard e Shift+Tab volta à barra do portal', async ({ page }) => {
   await page.goto('/');
   await page.locator('button[onclick*="2-analytics_dashboard_v1"]').click();

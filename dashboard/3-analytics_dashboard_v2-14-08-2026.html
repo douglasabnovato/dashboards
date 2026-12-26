@@ -65,6 +65,19 @@
       opacity: 1;
       transform: translateY(0);
     }
+    /* No celular, o balão abre para dentro da tela: o que passava da borda fazia a página rolar para o lado */
+    @media (max-width: 639px) {
+      .grid > .has-tooltip:nth-child(even) > .tooltip-text {
+        left: auto;
+        right: 0;
+      }
+      .linha-ajuda {
+        position: relative;
+      }
+      .linha-ajuda .has-tooltip {
+        position: static;
+      }
+    }
     /* Smooth tab switching */
     .tab-content {
       display: none;
@@ -264,7 +277,7 @@
           
           <!-- SLIDER 1: ORÇAMENTO DIÁRIO -->
           <div class="space-y-1.5">
-            <div class="flex justify-between items-center text-xs">
+            <div class="linha-ajuda flex justify-between items-center text-xs">
               <label class="text-slate-300 font-semibold flex items-center gap-1">
                 <span id="rotulo-sim-budget-daily">Orçamento Diário</span>
                 <span class="has-tooltip cursor-help text-slate-400">ⓘ
@@ -285,7 +298,7 @@
 
           <!-- SLIDER 2: CPA ESPERADO -->
           <div class="space-y-1.5">
-            <div class="flex justify-between items-center text-xs">
+            <div class="linha-ajuda flex justify-between items-center text-xs">
               <label class="text-slate-300 font-semibold flex items-center gap-1">
                 <span id="rotulo-sim-cpa">CPA Esperado (Whats)</span>
                 <span class="has-tooltip cursor-help text-slate-400">ⓘ
@@ -306,7 +319,7 @@
 
           <!-- SLIDER 3: TAXA DE CONVERSÃO -->
           <div class="space-y-1.5">
-            <div class="flex justify-between items-center text-xs">
+            <div class="linha-ajuda flex justify-between items-center text-xs">
               <label class="text-slate-300 font-semibold flex items-center gap-1">
                 <span id="rotulo-sim-conv">Conversão Comercial</span>
                 <span class="has-tooltip cursor-help text-slate-400">ⓘ
@@ -327,7 +340,7 @@
 
           <!-- SLIDER 4: TICKET MÉDIO -->
           <div class="space-y-1.5">
-            <div class="flex justify-between items-center text-xs">
+            <div class="linha-ajuda flex justify-between items-center text-xs">
               <label class="text-slate-300 font-semibold flex items-center gap-1">
                 <span id="rotulo-sim-ticket">Ticket Médio (Curso)</span>
                 <span class="has-tooltip cursor-help text-slate-400">ⓘ
