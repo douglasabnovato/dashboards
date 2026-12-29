@@ -90,7 +90,7 @@ Timebox do ciclo: 2 h.
 
 | Ideia | O que levamos para o projeto | Fonte |
 |---|---|---|
-| O iframe não avisa quando a página dentro dele dá 404; só uma requisição feita por script vê o status | O visualizador faz um `HEAD` no arquivo antes de abrir. Se falhar, mostra o erro com "Tentar de novo" e "Voltar ao início" | [Stack Overflow (espelho): detectar 404 em iframe](https://dev.library.kiwix.org/content/stackoverflow_en_nopic_2021-08/questions/16499117/how-to-detect-an-error-404-in-an-iframe), [Treehouse: erro de carga em iframe](https://teamtreehouse.com/community/check-iframe-loaderror) |
+| O iframe não avisa quando a página dentro dele dá 404; só uma requisição feita por script vê o status | O visualizador faz um `HEAD` no arquivo antes de abrir. Se falhar, mostra o erro com "Tentar de novo" e "Voltar ao início" | [Stack Overflow: detectar 404 em iframe](https://stackoverflow.com/questions/16499117/how-to-detect-an-error-404-in-an-iframe), [Treehouse: erro de carga em iframe](https://teamtreehouse.com/community/check-iframe-loaderror) |
 | Todo iframe precisa de `title` para leitores de tela | O iframe ganhou `title="Dashboard selecionado"` | [Equalize Digital: iframe sem título](https://equalizedigital.com/accessibility-checker/iframe-missing-title/) |
 | Painéis de tráfego pago perdem a confiança quando a mesma métrica tem fórmulas diferentes | Virou a #11: uma tabela de fórmulas e testes que comparam v1, v2 e o `core` | [Stellar Search: KPIs de mídia paga](https://www.stellarsearch.co.uk/insight/10-kpis-every-paid-marketing-dashboard-needs), [Databox: KPIs de anúncios](https://databox.com/most-important-advertising-kpis) |
 
