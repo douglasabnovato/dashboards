@@ -10,7 +10,7 @@ Trechos que saíram do README em 25/12/2026, sem mudança no texto. O estado atu
 
 **Estado:** Estudo (N1), 10 de 10 critérios aplicáveis atendidos; **Finalizado: sim**. Alertas do Dependabot abertos: 0 (`gh api`, 12/12/2026). A `main` exige PR e os jobs `build` e `portal` do CI verdes (ruleset `principal-protegida`). Detalhes em [`docs/MVP.md`](MVP.md).
 
-**No ar:** o portal em https://douglasabnovato.github.io/dashboards/ respondeu 200 em 12/12/2026 (`curl -s -o /dev/null -w "%{http_code}"`). Capturas na seção [Telas](../README.md#telas). A versão Java não está publicada; é estudo local até a decisão da #10.
+**No ar:** o portal em https://douglasabnovato.github.io/dashboards/ respondeu 200 em 12/12/2026 (`curl -s -o /dev/null -w "%{http_code}"`). Capturas na seção [Telas](../readme.md#telas). A versão Java não está publicada; é estudo local até a decisão da #10.
 
 **Último ciclo na `main`:** a sprint de 19/11/2026 entrou pelo PR #33 (`1bf03a4`, CI run 44525930132 verde). Foi com ela:
 - Analytics v1 com região `main` e títulos em ordem nos 3 dashboards; o axe passou a barrar também as violações moderadas (#16).
