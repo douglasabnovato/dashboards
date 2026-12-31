@@ -67,7 +67,7 @@ test('dashboard que não abre mostra o erro e deixa tentar de novo', async ({ pa
   await page.goto('/');
   await page.locator('button[onclick*="2-analytics_dashboard_v1"]').click();
   const erro = page.getByRole('alert');
-  await expect(erro).toContainText('Não foi possível abrir este dashboard');
+  await expect(erro).toContainText('Não foi possível abrir este painel');
   await expect(page.getByRole('button', { name: 'Tentar de novo' })).toBeFocused();
   await expect(page.locator('#hub-iframe')).not.toHaveAttribute('src', /dashboard\//);
 
